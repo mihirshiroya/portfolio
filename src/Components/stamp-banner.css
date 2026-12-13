@@ -1,0 +1,40 @@
+/* .stamp-banner {
+  background: radial-gradient(
+    ellipse at top left,
+    #ffffff,
+    #ffffff 75%
+  );
+}
+
+.stamp-paper {
+  padding: 1px;
+  background-color: #f5eedf;
+  color: #292923;
+
+  mask:
+    radial-gradient(circle at top, transparent 5px, #000 5.5px)
+      top / 16px 100% round no-repeat,
+    radial-gradient(circle at bottom, transparent 5px, #000 5.5px)
+      bottom / 16px 100% round no-repeat,
+    radial-gradient(circle at left, transparent 5px, #000 5.5px)
+      left / 100% 16px no-repeat round,
+    radial-gradient(circle at right, transparent 5px, #000 5.5px)
+      right / 100% 16px no-repeat round;
+
+  mask-composite: intersect;
+}
+
+.stamp-art {
+  position: relative;
+  overflow: hidden;
+  height: clamp(146px, 31vw, 232px);
+  background: #151613;
+}
+
+.stamp-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+} */
