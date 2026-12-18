@@ -1,110 +1,223 @@
-import { useState } from "react";
-import { ScatterChart } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 import { Button } from "./Ui/Button";
+import "./swarm-rebuild.css";
 
-function fade() {
-  document.body.animate([{ opacity: 1 }, { opacity: 0.65 }, { opacity: 1 }], 300);
+const colors = ["#ff5936", "#ad65ff", "#08bd83", "#ffba00", "#08baff", "#fb4785"];
+const speeds = [1, 2, 4, 0.5];
+
+function collectLayers() {
+  const layers: Element[] = [];
+  function visit(node: Element) {
+    const rect = node.getBoundingClientRect();
+    if (rect.width && rect.height && node.matches(
+      "svg,img,canvas,button,a,h1,h2,h3,h4,p,pre,video,input,li"
+    )) {
+      layers.push(node);
+    } else if (rect.width && rect.height && Array.from(node.childNodes).some(
+      child => child.nodeType === Node.TEXT_NODE && child.textContent?.trim()
+    )) {
+      layers.push(node);
+    } else {
+      Array.from(node.children).forEach(visit);
+    }
+  }
+  visit(document.getElementById("root")!);
+  return layers.map(node => ({ node, rect: node.getBoundingClientRect() }))
+    .sort((a, b) => a.rect.top - b.rect.top || a.rect.left - b.rect.left);
 }
 
-async function rebuild() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fade();
-
-  const { default: capture } = await import("html2canvas-pro");
-  const width = document.documentElement.clientWidth;
-  const height = innerHeight;
-  const background = getComputedStyle(document.body).backgroundColor;
-  const snapshot = await capture(document.body, {
-    width, height, x: scrollX, y: scrollY, scale: 1,
-    logging: false, imageTimeout: 1500, backgroundColor: background,
-  });
-
-  const layer = document.createElement("canvas");
-  layer.width = width;
-  layer.height = height;
-  layer.className = "fixed inset-0 z-[9999] pointer-events-none bg-background";
-  const ctx = layer.getContext("2d");
-  const source = snapshot.getContext("2d");
-  if (!ctx || !source) return fade();
-
-  // Keep the original pixels in each tile and skip empty background.
-  const pixels = source.getImageData(0, 0, width, height).data;
-  ctx.fillStyle = background;
-  ctx.fillRect(0, 0, 1, 1);
-  const bg = ctx.getImageData(0, 0, 1, 1).data;
-  const size = Math.max(5, Math.ceil(Math.sqrt(width * height / 22000)));
-  function hasContent(x: number, y: number) {
-    for (let row = y; row < Math.min(height, y + size); row++) {
-      for (let col = x; col < Math.min(width, x + size); col++) {
-        const i = (row * width + col) * 4;
-        if (pixels[i] !== bg[0] || pixels[i + 1] !== bg[1] || pixels[i + 2] !== bg[2]) return true;
-      }
+function drawFrame(ctx: CanvasRenderingContext2D, rect: DOMRect, progress: number, guide: boolean) {
+  const { x, y, width, height } = rect;
+  const w = width * Math.min(1, progress * 2);
+  const h = height * Math.min(1, progress * 2);
+  ctx.strokeStyle = "#129bff";
+  if (guide) {
+    ctx.setLineDash([2, 3]);
+    ctx.strokeStyle = "#129bff99";
+    ctx.beginPath();
+    ctx.moveTo(0, y + h);
+    ctx.lineTo(innerWidth, y + h);
+    ctx.moveTo(x + w, 0);
+    ctx.lineTo(x + w, innerHeight);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "#129bff";
+  }
+  ctx.fillStyle = "#393c41";
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeRect(x, y, w, h);
+  ctx.fillStyle = "white";
+  for (const left of [x, x+w]) {
+    for (const top of [y, y+h]) {
+      ctx.fillRect(left-3, top-3, 6, 6);
+      ctx.strokeRect(left-3, top-3, 6, 6);
     }
-    return false;
+  }
+  const label = Math.round(w) + " × " + Math.round(h);
+  ctx.font = "bold 11px system-ui";
+  const length = ctx.measureText(label).width + 10;
+  const left = Math.max(0, Math.min(innerWidth-length, x+(w-length)/2));
+  ctx.fillStyle = "#129bff";
+  ctx.fillRect(left, y+h+7, length, 17);
+  ctx.fillStyle = "white";
+  ctx.fillText(label, left+5, y+h+20);
+}
+
+function tick(audio: AudioContext) {
+  const tone = audio.createOscillator();
+  const gain = audio.createGain();
+  tone.frequency.value = 700 + Math.random()*400;
+  gain.gain.value = 0.035;
+  gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.06);
+  tone.connect(gain).connect(audio.destination);
+  tone.start();
+  tone.stop(audio.currentTime + 0.07);
+}
+
+function RebuildTour({ close }: { close: () => void }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const audio = useRef<AudioContext | null>(null);
+  const options = useRef({ tour: true, speed: 1, sound: false });
+  const [controls, setControls] = useState(options.current);
+  const [counts, setCounts] = useState({ done: 0, total: 0, agents: 0 });
+
+  function change(update: Partial<typeof controls>) {
+    options.current = { ...options.current, ...update };
+    setControls(options.current);
   }
 
-  const tiles = [];
-  for (let y = 0; y < height; y += size) {
-    for (let x = 0; x < width; x += size) {
-      if (!hasContent(x, y)) continue;
-      tiles.push({
-        x, y, angle: Math.random() * Math.PI * 2,
-        radius: Math.min(width, height) * (0.12 + Math.random() * 0.42),
-        delay: y / height * 0.15 + Math.random() * 0.09,
+  useEffect(() => {
+    const surface = canvas.current!;
+    const ctx = surface.getContext("2d");
+    const layers = collectLayers();
+    if (!ctx || !layers.length) {
+      close();
+      return;
+    }
+    const root = document.getElementById("root")!;
+    const originalY = scrollY;
+    const width = innerWidth;
+    const height = innerHeight;
+    const ratio = Math.min(devicePixelRatio, 2);
+    surface.width = width * ratio;
+    surface.height = height * ratio;
+    ctx.scale(ratio, ratio);
+    root.inert = true;
+    layers.forEach(({ node }) => node.setAttribute("data-rebuilding", ""));
+    const agents = Array.from({ length: width < 600 ? 9 : 24 }, () => ({
+      x: Math.random()*width, y: Math.random()*height,
+      homeX: Math.random()*width, homeY: Math.random()*height,
+    }));
+    const arrow = new Path2D("M0 0 L18 8 L9 10 L7 19 Z");
+    const interval = Math.max(55, Math.min(180, 16000 / layers.length));
+    const duration = 550;
+    let elapsed = 0;
+    let last = performance.now();
+    let done = 0;
+    setCounts({ done, total: layers.length, agents: agents.length });
+    let frame = 0;
+    function render(now: number) {
+      const { tour, speed, sound } = options.current;
+      const delta = Math.max(0, Math.min(60, now-last));
+      last = now;
+      elapsed += delta * speed;
+      const current = Math.min(layers.length-1, Math.floor(elapsed / interval));
+      const next = Math.min(layers.length, Math.max(0, Math.floor((elapsed-duration)/interval)+1));
+      if (next !== done) {
+        while (done < next) layers[done++].node.removeAttribute("data-rebuilding");
+        setCounts({ done, total: layers.length, agents: agents.length });
+        if (done && sound && audio.current) tick(audio.current);
+      }
+      if (tour) {
+        const target = Math.max(0, layers[current].rect.top + originalY - height * 0.54);
+        window.scrollTo({ top: scrollY + (target-scrollY)*Math.min(1, delta/150), behavior: "instant" });
+      }
+      ctx!.clearRect(0, 0, width, height);
+      const targets = new Map<number, { x: number, y: number }>();
+      for (let i = done; i <= current; i++) {
+        const rect = layers[i].node.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > height) continue;
+        const progress = (elapsed-i*interval)/duration;
+        drawFrame(ctx!, rect, progress, i === current);
+        const scale = Math.min(1, progress*2);
+        targets.set(i % agents.length, { x: rect.x + rect.width*scale, y: rect.y + rect.height*scale });
+      }
+      agents.forEach((agent, i) => {
+        const target = targets.get(i);
+        const x = target?.x ?? agent.homeX + Math.sin(elapsed/620+i)*width*0.14;
+        const y = target?.y ?? agent.homeY + Math.cos(elapsed/740+i)*height*0.12;
+        const ease = Math.min(1, delta/(target ? 65 : 380));
+        agent.x += (x-agent.x)*ease;
+        agent.y += (y-agent.y)*ease;
+        ctx!.save();
+        ctx!.translate(agent.x, agent.y);
+        ctx!.fillStyle = colors[i % colors.length];
+        ctx!.strokeStyle = "white";
+        ctx!.lineWidth = 1.6;
+        ctx!.lineJoin = "round";
+        ctx!.shadowColor = "#0005";
+        ctx!.shadowBlur = 4;
+        ctx!.fill(arrow);
+        ctx!.stroke(arrow);
+        ctx!.restore();
       });
+      if (elapsed > layers.length*interval + duration + 500) close();
+      else frame = requestAnimationFrame(render);
     }
-  }
+    frame = requestAnimationFrame(render);
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") close(); };
+    const resize = () => { if (innerWidth !== width) close(); };
+    window.addEventListener("keydown", escape);
+    window.addEventListener("resize", resize);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", escape);
+      window.removeEventListener("resize", resize);
+      layers.forEach(({ node }) => node.removeAttribute("data-rebuilding"));
+      root.inert = false;
+      window.scrollTo({ top: originalY, behavior: "instant" });
+      void audio.current?.close();
+    };
+  }, [close]);
 
-  document.body.append(layer);
-  const start = performance.now();
-  try {
-    while (true) {
-      const now = await new Promise<number>(resolve => requestAnimationFrame(resolve));
-      const time = (now - start) / 1800;
-      if (time >= 1 || width !== document.documentElement.clientWidth || height !== innerHeight) break;
-      layer.style.opacity = String(Math.min(1, time * 10, (1 - time) * 10));
-      ctx.clearRect(0, 0, width, height);
-      for (const tile of tiles) {
-        const progress = Math.min(1, Math.max(0, (time - tile.delay) / 0.76));
-        const spread = Math.sin(progress * Math.PI) ** 2;
-        const angle = tile.angle + progress * 3;
-        const distance = tile.radius * spread;
-        const side = size * (1 - spread * 0.55);
-        ctx.drawImage(snapshot, tile.x, tile.y, size, size,
-          tile.x + Math.cos(angle) * distance, tile.y + Math.sin(angle) * distance,
-          side, side);
-      }
-    }
-  } finally {
-    layer.remove();
-  }
+  return createPortal(<>
+    <canvas ref={canvas} aria-hidden className="fixed inset-0 size-full pointer-events-none z-[9998]" />
+    <div className="rebuild-bar" role="group" aria-label="Rebuild controls">
+      <span className="hidden sm:flex" aria-hidden>
+        {Array.from("MIHIR", (letter, i) => <b key={i} style={{ background: colors[i] }}>{letter}</b>)}
+      </span>
+      <span className="hidden min-[460px]:inline">{counts.agents} agents</span>
+      <span>{counts.done} / {counts.total} layers</span>
+      <progress aria-label="Layers built" value={counts.done} max={counts.total || 1} />
+      <button autoFocus aria-pressed={controls.tour} title="Follow the rebuild" onClick={() => change({tour: !controls.tour})}>Tour</button>
+      <button aria-label="Playback speed" onClick={() => change({speed: speeds[(speeds.indexOf(controls.speed)+1)%speeds.length]})}>{controls.speed}×</button>
+      <button aria-label="Sound" aria-pressed={controls.sound} onClick={() => {
+        audio.current ??= new AudioContext();
+        if (!controls.sound) tick(audio.current);
+        change({sound: !controls.sound});
+      }}>{controls.sound ? <Volume2 size={15}/> : <VolumeX size={15}/>}</button>
+      <button aria-label="Close rebuild" onClick={close}><X size={16}/></button>
+    </div>
+  </>, document.body);
 }
 
 export default function SwarmRebuild() {
   const [busy, setBusy] = useState(false);
-  return (
-    <Button
-      type="button"
-      variant="outline"
-      size="icon"
-      className="md:w-auto md:px-3 cursor-pointer"
-      aria-label="Swarm Rebuild"
-      title="Swarm Rebuild"
-      aria-busy={busy}
-      disabled={busy}
-      onClick={async () => {
-        setBusy(true);
-        try {
-          await rebuild();
-        } catch (error) {
-          console.warn("Swarm capture failed", error);
-          fade();
-        } finally {
-          setBusy(false);
-        }
-      }}
-    >
-      <ScatterChart className={busy ? "motion-safe:animate-spin" : ""} />
-      <span className="hidden md:inline">Swarm Rebuild</span>
+  const close = useCallback(() => setBusy(false), []);
+  return <>
+    <Button type="button" variant="outline" size="icon"
+      className="min-[420px]:w-auto min-[420px]:px-3 cursor-pointer"
+      aria-label="Rebuild" title="Rebuild" disabled={busy}
+      onClick={() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.body.animate([{ opacity: 1 }, { opacity: 0.65 }, { opacity: 1 }], 300);
+        } else setBusy(true);
+      }}>
+      <RotateCcw />
+      <span className="hidden min-[420px]:inline">Rebuild</span>
     </Button>
-  );
+    {busy && <RebuildTour close={close} />}
+  </>;
 }

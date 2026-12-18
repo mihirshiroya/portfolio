@@ -1,0 +1,42 @@
+[data-rebuilding] { visibility: hidden !important; }
+.rebuild-bar {
+  position: fixed;
+  z-index: 9999;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(3px, 1vw, 12px);
+  background: #27272aea;
+  color: white;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px #0004;
+  border: 1px solid #ffffff25;
+  padding: 4px 7px 4px 12px;
+  border-radius: 13px;
+  font: 600 12px system-ui;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rebuild-bar b {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin-left: -3px;
+  border-radius: 50%;
+  border: 1px solid #222;
+  font-size: 10px;
+}
+.rebuild-bar progress { width: clamp(26px, 8vw, 68px); height: 4px; accent-color: #149bff; }
+.rebuild-bar button {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 5px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.rebuild-bar button:hover, .rebuild-bar [aria-pressed=true] { background: #ffffff20; }
