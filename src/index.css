@@ -7,6 +7,7 @@
 /* @custom-variant dark (&:where(.dark, .dark *)); */
 
 @theme inline {
+  --color-divider: color-mix(in srgb, var(--foreground) 16%, var(--background));
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -512,4 +513,33 @@
 
 .animate-zoom-in {
   animation: zoomIn3D 3s linear forwards;
+}
+
+.divided-rows > :not(:last-child) {
+  position: relative;
+}
+
+/* Center each square over the 1px dashed borders. */
+.line-joints,
+.divided-rows > :not(:last-child),
+.avatar-divider {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 10;
+    bottom: -5px;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    background: var(--background);
+    @apply border border-solid border-divider;
+  }
+
+  &::before { left: -5px; }
+  &::after { right: -5px; }
+}
+
+.avatar-divider::before {
+  inset: -5px -5px auto auto;
 }

@@ -17,7 +17,7 @@ const PersonalInfo = () => {
   return (
     <div className="flex w-full flex-row items-stretch justify-center">
       {/* Profile Image */}
-      <div className="relative flex shrink-0 items-center border border-r-2 border-dashed">
+      <div className="relative flex shrink-0 items-center avatar-divider border-r border-dashed border-divider">
         <div className="flex items-center justify-center rounded-full border-2 border-ring/50 p-1">
           <img
             src={pfp}
@@ -34,7 +34,7 @@ const PersonalInfo = () => {
       </div>
 
       {/* Personal Information */}
-      <div className="flex min-w-0 flex-1 flex-col divide-y-2 divide-dashed divide-ring/50">
+      <div className="flex min-w-0 flex-1 flex-col divided-rows divide-y divide-dashed divide-divider">
         {/* Dotted Background */}
         <div
           className="relative hidden w-full flex-1 bg-transparent md:block

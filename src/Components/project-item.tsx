@@ -88,7 +88,7 @@ export default function ProjectCard({
   const contentId = useId();
 
   return (
-    <div className="overflow-hidden rounded-lg bg-background">
+    <div className="bg-background">
       {/* Project Header */}
       <div className="flex items-center gap-3 px-3 py-3 md:gap-4">
         {/* Project Logo */}
@@ -160,7 +160,7 @@ export default function ProjectCard({
             <div
               className="
                 space-y-3 border-t border-dashed
-                border-muted-foreground/20
+                border-divider
                 px-3 py-3 md:space-y-4 md:px-4
               "
             >

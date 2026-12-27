@@ -151,7 +151,7 @@ export default function ProjectsSection() {
   return (
     <section className="w-full bg-background">
       <div className="mx-auto max-w-5xl">
-        <div className="divide-y divide-dashed divide-border">
+        <div className="divided-rows divide-y divide-dashed divide-divider">
           {PROJECTS.map((project) => (
             <ProjectCard key={project.id} {...project} />
           ))}

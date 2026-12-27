@@ -53,7 +53,7 @@ export function EducationSection({
   education,
 }: EducationSectionProps) {
   return (
-    <div className="w-full divide-y divide-dashed divide-muted-foreground/20">
+    <div className="w-full divided-rows divide-y divide-dashed divide-divider">
       {education.map((edu) => (
         <div
           key={edu.id}

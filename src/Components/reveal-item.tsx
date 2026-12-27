@@ -23,7 +23,7 @@ const HoverRevealItem = ({
         className="
           flex h-8 min-w-8 shrink-0 items-center
           overflow-hidden rounded-full
-          border border-dashed border-muted-foreground/25
+          border border-dashed border-divider
           bg-background text-muted-foreground
           cursor-pointer select-none
           hover:border-muted-foreground/50

@@ -24,27 +24,27 @@ const MainLayout: React.FC<MainLayoutProps> = () => {
       <Section>
         <PersonalInfo />
       </Section>
-      <Title title="<About/>" children={undefined} />
+      <Title title="<About/>" />
       <Section>
         <MoreInfo />
       </Section>
-      <Title title="<Experience/>" children={undefined} />
+      <Title title="<Experience/>" />
       <Section>
         <ExperienceSection />
       </Section>
-      <Title title="<Education/>" children={undefined} />
+      <Title title="<Education/>" />
       <Section>
         <Education />
       </Section>
-       <Title title="<Skills/>" children={undefined} />
+       <Title title="<Skills/>" />
           <Section>
         <SkillSection/>
       </Section>
-         <Title title="<Projects/>" children={undefined} />
+         <Title title="<Projects/>" />
         <Section>
         <ProjectsSection/>
       </Section>
-      <Title title="<Socials/>" children={undefined} />
+      <Title title="<Socials/>" />
          <Section>
         <Socials />
       </Section>
