@@ -82,7 +82,7 @@ const PersonalInfo = () => {
 const MoreInfo = () => {
   return (
     <div className="@container">
-      <div className="my-2 grid w-full grid-cols-1 gap-x-3 gap-y-1 @min-[475px]:grid-cols-2">
+      <div className="my-2 grid w-full grid-cols-1 gap-x-3 gap-y-1 @min-[540px]:grid-cols-2">
         <RoleItem
           icon={<Code className="size-3.5 md:size-4" />}
           title="Full Stack Developer"
@@ -132,7 +132,7 @@ const RoleItem = ({
       </div>
 
       {/* Text */}
-      <span className="min-w-0 break-words text-xs font-medium leading-normal text-muted-foreground md:text-sm">
+      <span className="min-w-0 break-words text-sm font-medium leading-normal text-muted-foreground md:text-base">
         {title}
       </span>
     </div>
