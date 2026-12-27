@@ -1,114 +1,76 @@
-import type { ReactNode } from "react";
-import { Github, Linkedin, Mail, Download } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { Download, Mail } from "lucide-react";
 
-const Socials = () => {
-  return (
-    <div className="flex w-full items-center justify-between gap-2 px-2 py-2">
-      <SocialCard
-        icon={<Github className="size-4 md:size-5" />}
-        link="https://github.com/mihirshiroya/"
-        label="GitHub"
-      />
-
-      <SocialCard
-        icon={<Linkedin className="size-4 md:size-5" />}
-        link="https://www.linkedin.com/in/mihir-shiroya/"
-        label="LinkedIn"
-      />
-
-      <SocialCard
-        icon={<Download className="size-4 md:size-5" />}
-        link="https://drive.google.com/uc?export=download&id=1-84U2ViBGCYbEnX2QA5LcLzLvgkgVAGi"
-        label="Download Resume"
-      />
-
-      <SocialCard
-        icon={<Mail className="size-4 md:size-5" />}
-        link="mailto:mihirshiroya785@gmail.com"
-        label="Email"
-      />
-    </div>
-  );
-};
-
-interface SocialCardProps {
-  icon: ReactNode;
-  link?: string;
-  label: string;
-}
-
-const corners = [
-  "bottom-0 left-0 -translate-x-1/2 translate-y-1/2",
-  "bottom-0 right-0 translate-x-1/2 translate-y-1/2",
-  "right-0 top-0 translate-x-1/2 -translate-y-1/2",
-  "left-0 top-0 -translate-x-1/2 -translate-y-1/2",
+const links = [
+  {
+    label: "GitHub",
+    href: "https://github.com/mihirshiroya/",
+    Icon: FaGithub,
+    face: "#fff2cb",
+    edge: "#c89e5a",
+    ink: "#141215",
+    tilt: -6,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/mihir-shiroya/",
+    Icon: FaLinkedinIn,
+    face: "#188bff",
+    edge: "#064fa9",
+    ink: "#fff",
+    tilt: 5,
+  },
+  {
+    label: "Resume",
+    href: "https://drive.google.com/uc?export=download&id=1-84U2ViBGCYbEnX2QA5LcLzLvgkgVAGi",
+    Icon: Download,
+    face: "#ff50bd",
+    edge: "#b81478",
+    ink: "#fff",
+    tilt: -5,
+  },
+  {
+    label: "Email",
+    href: "mailto:mihirshiroya785@gmail.com",
+    Icon: Mail,
+    face: "#ffce34",
+    edge: "#dd8016",
+    ink: "#191516",
+    tilt: 4,
+  },
 ];
 
-const SocialCard = ({
-  icon,
-  link,
-  label,
-}: SocialCardProps) => {
-  const Wrapper = link ? "a" : "div";
+const outline = "M31 3C50 2 60 7 61 28S56 59 36 60 5 59 3 38 6 4 31 3Z";
 
+export default function Socials() {
   return (
-    <div className="flex flex-1 items-center justify-center p-1.5">
-      <Wrapper
-        href={link}
-        target={link ? "_blank" : undefined}
-        rel={link ? "noopener noreferrer" : undefined}
-        aria-label={label}
-        title={label}
-        className="
-          group relative flex size-9 shrink-0
-          items-center justify-center overflow-hidden
-          bg-background text-muted-foreground
-          transition-colors duration-200
-          hover:bg-muted/30 hover:text-foreground
-          md:size-11
-        "
-      >
-        {/* Decorative Corner Crosses */}
-        {corners.map((position, index) => (
-          <svg
-            key={index}
-            viewBox="0 0 24 24"
-            fill="none"
+    <nav aria-label="Social links" className="flex justify-center gap-2 px-2 py-5 sm:gap-6">
+      {links.map(({ label, href, Icon, face, edge, ink, tilt }) => (
+        <a
+          key={label}
+          href={href}
+          target={href.startsWith("https:") ? "_blank" : undefined}
+          rel="noopener noreferrer"
+          className="group flex w-16 flex-col items-center gap-1.5 rounded-lg text-xs font-medium text-foreground/80 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-sm"
+        >
+          <span
             aria-hidden="true"
-            className={`
-              pointer-events-none absolute
-              size-8 stroke-muted-foreground/25
-              transition-colors duration-200
-              group-hover:stroke-muted-foreground/50
-              md:size-10
-              ${position}
-            `}
+            style={{ rotate: `${tilt}deg` }}
+            className="relative grid w-full max-w-16 place-items-center drop-shadow-sm motion-safe:transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:-translate-y-1 motion-safe:group-active:scale-95"
           >
-            <line
-              x1="12"
-              y1="5"
-              x2="12"
-              y2="19"
-              strokeWidth="1"
-            />
-
-            <line
-              x1="5"
-              y1="12"
-              x2="19"
-              y2="12"
-              strokeWidth="1"
-            />
-          </svg>
-        ))}
-
-        {/* Social Icon */}
-        <div className="relative z-10 flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
-          {icon}
-        </div>
-      </Wrapper>
-    </div>
+            <svg viewBox="0 0 64 64" className="block w-full">
+              <path d={outline} fill="#141215" stroke="currentColor" strokeWidth="1.6" />
+              <g transform="translate(5 5) scale(.84)">
+                <path d={outline} fill={edge} />
+                <path d={outline} fill={face} transform="scale(1 .91)" />
+                <path d="M10 21Q12 12 20 10M9 29v4M54 14l2 7M52 45q-2 5-8 6" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" />
+              </g>
+            </svg>
+            <Icon color={ink} className="absolute size-[48%] -translate-y-px" />
+          </span>
+          {label}
+        </a>
+      ))}
+    </nav>
   );
-};
-
-export default Socials;
+}
