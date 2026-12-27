@@ -60,9 +60,9 @@ export function ExperienceThread({ experience }: ExperienceThreadProps) {
 
   if (experience.level === "detail") {
     return (
-      <motion.div variants={childVariants} className="relative pl-7 pt-3 sm:pl-9">
-        <div aria-hidden="true" className="absolute left-1 top-0 h-6 w-3 rounded-bl-lg border-b border-l border-muted-foreground/25 sm:w-5" />
-        <span aria-hidden="true" className="absolute left-4 top-[20px] size-1.5 rounded-full bg-muted-foreground/60 sm:left-6" />
+      <motion.div variants={childVariants} className="relative pl-8 pt-3 sm:pl-10">
+        <div aria-hidden="true" className="absolute left-0 top-0 h-6 w-5 rounded-bl-lg border-b border-l border-muted-foreground/25 sm:w-7" />
+        <span aria-hidden="true" className="absolute left-5 -translate-x-1/2 top-[20px] size-1.5 rounded-full bg-muted-foreground/60 sm:left-7" />
         <div className="space-y-4">
           {/* Key Responsibilities */}
           {experience.details.length > 0 && (
@@ -106,20 +106,28 @@ export function ExperienceThread({ experience }: ExperienceThreadProps) {
   const Heading = company ? "h3" : "h4";
 
   return (
-    <motion.div variants={childVariants} className={company ? "min-w-0" : "group/role relative min-w-0 pl-7 pt-3 md:pl-8"}>
+    <motion.div variants={childVariants} className={company ? "min-w-0" : "group/role relative min-w-0 pl-5 pt-3 md:pl-6"}>
       {!company && (
         <>
           <span aria-hidden="true" className="absolute left-0 top-0 h-6 w-5 rounded-bl-lg border-b border-l border-muted-foreground/25 md:w-6" />
           <span aria-hidden="true" className="absolute inset-y-0 left-0 border-l border-muted-foreground/25 group-last/role:hidden" />
         </>
       )}
-      <Heading>
+      <Heading className="relative">
+        {!company && (
+          <>
+            <span aria-hidden="true" className="pointer-events-none absolute left-0 top-3 z-10 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-muted-foreground" />
+            {isExpanded && (
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 top-3 border-l border-muted-foreground/25" />
+            )}
+          </>
+        )}
         <button
           type="button"
           aria-expanded={isExpanded}
           aria-controls={childrenId}
           onClick={() => setIsExpanded((open) => !open)}
-          className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-md text-left transition-colors hover:bg-muted/60 focus-visible:outline-2 focus-visible:-outline-offset-2"
+          className={`${company ? "" : "pl-3"} flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-md text-left transition-colors hover:bg-muted/60 focus-visible:outline-2 focus-visible:-outline-offset-2`}
         >
           {company && experience.logo && (
             <img src={experience.logo} alt="" className="size-9 shrink-0 rounded-full object-cover md:size-10" />
