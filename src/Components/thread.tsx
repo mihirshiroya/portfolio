@@ -106,7 +106,13 @@ export function ExperienceThread({ experience }: ExperienceThreadProps) {
   const Heading = company ? "h3" : "h4";
 
   return (
-    <motion.div variants={childVariants} className="min-w-0">
+    <motion.div variants={childVariants} className={company ? "min-w-0" : "group/role relative min-w-0 pl-7 pt-3 md:pl-8"}>
+      {!company && (
+        <>
+          <span aria-hidden="true" className="absolute left-0 top-0 h-6 w-5 rounded-bl-lg border-b border-l border-muted-foreground/25 md:w-6" />
+          <span aria-hidden="true" className="absolute inset-y-0 left-0 border-l border-muted-foreground/25 group-last/role:hidden" />
+        </>
+      )}
       <Heading>
         <button
           type="button"
@@ -138,7 +144,7 @@ export function ExperienceThread({ experience }: ExperienceThreadProps) {
               exit="closed"
               className="overflow-hidden"
             >
-              <div className={company ? "space-y-5 pt-2" : undefined}>
+              <div className={company ? "ml-[18px] md:ml-5" : undefined}>
                 {experience.replies.map((reply) => (
                   <ExperienceThread key={reply.id} experience={reply} />
                 ))}
