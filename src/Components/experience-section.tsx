@@ -207,7 +207,7 @@ export function ExperienceSection() {
   ];
 
   return (
-    <div className="space-y-7 px-3 py-5 sm:space-y-8 sm:p-6 [--branch:12px] sm:[--branch:20px]">
+    <div className="space-y-7 px-3 py-5 sm:space-y-8 sm:p-6">
       {experiences.map((exp) => (
         <ExperienceThread key={exp.id} experience={exp} />
       ))}
