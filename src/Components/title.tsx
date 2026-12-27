@@ -8,6 +8,7 @@ export default function Title({ title }: { title: string }) {
       <span className="flex items-center justify-start text-2xl px-4 py-2 font-bold playfair">
         {title}
       </span>
+      <PixelDivider />
     </Section>
   );
 }
