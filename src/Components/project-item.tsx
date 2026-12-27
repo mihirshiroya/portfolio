@@ -113,11 +113,11 @@ export default function ProjectCard({
 
         {/* Project Information */}
         <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="playfair text-sm font-semibold leading-tight text-foreground md:text-base">
+          <h3 className="playfair text-base font-semibold leading-tight text-foreground md:text-lg">
             {title}
           </h3>
 
-          <p className="text-xs leading-relaxed text-muted-foreground md:text-[13px]">
+          <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
             {shortDescription}
           </p>
         </div>
@@ -167,7 +167,7 @@ export default function ProjectCard({
               {/* Project Overview */}
               <motion.div variants={childVariants}>
                 <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <h4 className="playfair flex items-center gap-1.5 text-xs font-semibold text-foreground md:text-sm">
+                  <h4 className="playfair flex items-center gap-1.5 text-sm font-semibold text-foreground md:text-base">
                     <BadgeInfo className="size-3.5 shrink-0 text-muted-foreground md:size-4" />
 
                     Overview
@@ -205,7 +205,7 @@ export default function ProjectCard({
                   </div>
                 </div>
 
-                <p className="text-xs leading-relaxed text-muted-foreground md:text-[13px]">
+                <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
                   {fullDescription}
                 </p>
               </motion.div>
@@ -213,7 +213,7 @@ export default function ProjectCard({
               {/* Key Features */}
               {details && details.length > 0 && (
                 <motion.div variants={childVariants}>
-                  <h4 className="playfair mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-foreground md:text-sm">
+                  <h4 className="playfair mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-foreground md:text-base">
                     <TextAlignStart className="size-3.5 shrink-0 text-muted-foreground md:size-4" />
 
                     Key Features
@@ -229,7 +229,7 @@ export default function ProjectCard({
                       <motion.li
                         key={index}
                         variants={childVariants}
-                        className="text-xs leading-relaxed text-muted-foreground md:text-[13px]"
+                        className="text-sm leading-relaxed text-muted-foreground md:text-base"
                       >
                         {detail}
                       </motion.li>
@@ -241,7 +241,7 @@ export default function ProjectCard({
               {/* Tech Stack */}
               {technologies.length > 0 && (
                 <motion.div variants={childVariants}>
-                  <h4 className="playfair mb-2 flex items-center gap-1.5 text-xs font-semibold text-foreground md:text-sm">
+                  <h4 className="playfair mb-2 flex items-center gap-1.5 text-sm font-semibold text-foreground md:text-base">
                     <Cpu className="size-3.5 shrink-0 text-muted-foreground md:size-4" />
 
                     Tech Stack
