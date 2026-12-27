@@ -35,30 +35,69 @@ const seats = Array.from({ length: 16 }, (_, i) => i * 22.5);
 
 function Wheel() {
   return (
-    <g transform="translate(585 139)">
-      <circle r="96" cx="-5" cy="2" fill="none" stroke="#212027" strokeWidth="5" />
+    <g transform="translate(581 130)">
+      <defs>
+        <linearGradient id="wheel-brass">
+          <stop stopColor="#704224" />
+          <stop offset=".32" stopColor="#ffdf99" />
+          <stop offset=".58" stopColor="#be783e" />
+          <stop offset="1" stopColor="#492916" />
+        </linearGradient>
+        <radialGradient id="wheel-glass">
+          <stop stopColor="#fffade" />
+          <stop offset=".65" stopColor="#ffcc73" />
+          <stop offset="1" stopColor="#b45a21" />
+        </radialGradient>
+        <g id="carriage" stroke="#30231f" strokeLinejoin="round">
+          <path d="M0 0v5" strokeWidth="2" />
+          <circle r="1.7" fill="#ffdc94" />
+          <path d="M-8 9H8L7 20Q0 23-7 20Z" fill="url(#wheel-brass)" />
+          <path d="M-7 10Q0 7 7 10L6 17Q0 19-6 17Z" fill="url(#wheel-glass)" />
+          <path d="M-4 9v9M0 8v10M4 9v9" />
+          <path d="M-10 10Q-3 7 0 3Q3 7 10 10Q0 8-10 10Z" fill="url(#stone)" />
+          <path d="M-8 9L0 4 8 9M-6 19Q0 21 6 19" fill="none" stroke="#e9b970" strokeWidth=".75" />
+        </g>
+        <g id="wheel-leg">
+          <path d="M-3 0L-54 126H-38L3 0Z" fill="#211e23" stroke="#151418" strokeWidth="2" />
+          <path d="M-14 32l4 6-10 7 5 8-12 7 6 9-13 7 7 10-15 9 8 10-16 12" fill="none" stroke="#807064" strokeWidth="2" />
+          <path d="M-3 0L-54 126M3 0L-38 126" stroke="#c39c69" strokeWidth="1.4" />
+        </g>
+        <g id="wheel-sector" fill="none">
+          <path d="M0-100L4.6-93.9 9.8-99.5 13.8-93 19.5-98.1 22.8-91.2 29-95.7 31.7-88.5 38.27-92.39" stroke="#9b8167" strokeWidth="1.5" />
+          <path d="M0 0V-97M-12-24L0-97 12-24" stroke="#b38b5a" strokeWidth=".9" />
+          <path d="M0-46L12-24 17.6-42.5" stroke="#766554" strokeWidth=".8" />
+        </g>
+      </defs>
+
+      <g transform="translate(8 -2)" stroke="#302a2c" fill="none">
+        <circle r="97" strokeWidth="7" />
+        <circle r="99" stroke="#be8d53" strokeWidth="1.5" />
+        <g className="city-rotor">
+          {seats.map(angle => <path key={angle} transform={`rotate(${angle})`} d="M0 0V-98" />)}
+        </g>
+      </g>
       <g className="city-rotor">
+        <circle r="97" fill="none" stroke="#272329" strokeWidth="7" />
+        {seats.map(angle => <use key={angle} href="#wheel-sector" transform={`rotate(${angle})`} />)}
+        <circle r="94" fill="none" stroke="#ce9c62" />
+        <circle r="100" fill="none" stroke="#8a603d" strokeWidth="2" />
+        <circle r="100" pathLength="64" fill="none" stroke="#ffe4ac" strokeWidth="3.2" strokeLinecap="round" strokeDasharray=".01 .99" className="city-bulbs" />
         {seats.map(angle => (
-          <g key={angle} transform={`rotate(${angle})`}>
-            <path d="M0 0V-96L37 -89Z" fill="none" stroke="#706561" strokeWidth="1.6" />
-            <path d="M0 -96L-4 -77M0 -96L4 -77" stroke="#96836a" />
-          </g>
-        ))}
-        <circle r="96" fill="none" stroke="#39373a" strokeWidth="6" />
-        <circle r="96" fill="none" stroke="#ffce87" strokeWidth="2.6" strokeLinecap="round" strokeDasharray=".1 6.183" className="city-bulbs" />
-        <circle r="86" stroke="#ac8a5d" strokeWidth="1" fill="none" />
-        {seats.map(angle => (
-          <g key={angle} transform={`rotate(${angle}) translate(0 -96) rotate(${-angle})`}>
+          <g key={angle} transform={`rotate(${angle}) translate(0 -97) rotate(${-angle})`}>
             <g className="city-cabin"><use href="#carriage" /></g>
           </g>
         ))}
       </g>
-      <path d="M-44 116L0 0l44 116" stroke="#1c1b22" strokeWidth="11" fill="none" />
-      <path d="M-41 116L0 0l47 116" stroke="#706356" strokeWidth="2" fill="none" />
-      <circle r="13" fill="url(#stone)" stroke="#28262c" strokeWidth="3" />
-      <circle r="7" fill="#ffdca1" className="city-bulbs" />
-      <path d="M-34 117v-15h68v15" fill="#25252b" />
-      <path d="M-29 109h60" stroke="#ffdc99" strokeWidth="4" strokeDasharray="5 5" />
+      <use href="#wheel-leg" />
+      <use href="#wheel-leg" transform="scale(-1 1)" />
+      <circle r="12" fill="url(#wheel-brass)" stroke="#37251c" strokeWidth="2" />
+      <circle r="8" fill="none" stroke="#55301d" strokeWidth="2" />
+      <circle r="5" fill="url(#wheel-glass)" className="city-bulbs" />
+      <path d="M-31 126v-17L0 96l31 13v17" fill="url(#stone)" stroke="#34251d" />
+      <path d="M-34 110Q-9 105 0 95Q9 105 34 110Z" fill="#29252a" stroke="#d19b58" />
+      <path d="M-25 124v-10m7 0v10m36 0v-10m7 0v10" stroke="#ffd18a" strokeWidth="4" />
+      <path d="M-10 126v-7a10 10 0 0 1 20 0v7" fill="url(#wheel-glass)" />
+      <path d="M0 110v16m-6 0v-14m12 0v14m-16-7h20" stroke="#593722" strokeWidth="1.5" />
     </g>
   );
 }
@@ -85,12 +124,6 @@ export default function Footer() {
             <path d="M2 0v12" stroke="#15151d" strokeWidth="3" />
             <path d="M4 1v9" stroke="#c9a974" />
           </pattern>
-          <g id="carriage">
-            <path d="M0 0v5" stroke="#312d30" strokeWidth="2" />
-            <rect x="-8" y="4" width="16" height="15" rx="5" fill="url(#stone)" stroke="#16151c" />
-            <path d="M-4 7v5m4-5v5m4-5v5" stroke="#ffdda0" strokeWidth="2.6" />
-            <path d="M-6 15H6" stroke="#b87a47" />
-          </g>
           <g id="house">
             <path d="M-5 0v-17L7-29l11 12V0" fill="#15151c" />
             <path d="M0 0v-17l12-12 12 12V0" fill="url(#stone)" />
