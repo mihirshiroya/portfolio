@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { PixelDivider } from "./Ui/pixel-divider";
 import { BadgePercent, Calendar } from "lucide-react";
 import ssasitLogo from "../assets/ssasit-logo.png";
 import tdecLogo from "../assets/tdec-logo.png";
@@ -53,85 +55,46 @@ export function EducationSection({
   education,
 }: EducationSectionProps) {
   return (
-    <div className="w-full divided-rows divide-y divide-dashed divide-divider">
-      {education.map((edu) => (
-        <div
-          key={edu.id}
-          className="flex items-center gap-3 bg-background px-3 py-3 md:gap-4"
-        >
-          {/* College Logo */}
-          <div
-            className="
-              flex size-12 shrink-0 items-center
-              justify-center overflow-hidden rounded-full
-              border border-ring/40 md:size-16
-            "
-          >
-            {edu.link ? (
-              <a
-                href={edu.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit ${edu.college} website`}
-                className="flex size-full items-center justify-center"
-              >
-                <img
-                  src={edu.logo}
-                  alt={edu.college}
-                  className="
-                    size-3/4 object-contain
-                    transition-transform duration-300
-                    hover:scale-110
-                  "
-                />
-              </a>
-            ) : (
-              <img
-                src={edu.logo}
-                alt={edu.college}
-                className="size-3/4 object-contain"
-              />
-            )}
-          </div>
-
-          {/* Education Information */}
-          <div className="min-w-0 flex-1 space-y-1">
-            {/* Degree and Desktop Duration */}
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-              <h3 className="playfair text-sm font-semibold leading-tight text-foreground md:text-base">
+    <div className="w-full">
+      {education.map((edu, index) => (
+        <Fragment key={edu.id}>
+          {index > 0 && <PixelDivider />}
+          <article className="flex items-start gap-3 px-4 py-5 sm:items-center sm:gap-4 sm:p-6">
+            <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-divider bg-white sm:size-14">
+              {edu.link ? (
+                <a
+                  href={edu.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${edu.college} website`}
+                  className="flex size-full items-center justify-center"
+                >
+                  <img src={edu.logo} alt={edu.college} className="size-3/4 object-contain transition-transform hover:scale-110" />
+                </a>
+              ) : (
+                <img src={edu.logo} alt={edu.college} className="size-3/4 object-contain" />
+              )}
+            </div>
+            <div className="grid min-w-0 flex-1 gap-x-4 gap-y-1.5 md:grid-cols-[1fr_auto] md:items-center">
+              <h3 className="playfair text-base font-semibold leading-snug md:text-lg">
                 {edu.degree}
               </h3>
-
-              <span className="hidden shrink-0 items-center gap-1.5 text-xs font-medium text-muted-foreground md:flex">
-                <Calendar className="size-3.5 text-yellow-500/80" />
-
-                {edu.startYear} — {edu.endYear}
-              </span>
+              <p className="text-sm text-muted-foreground md:col-start-1 md:row-start-2">
+                {edu.college}, {edu.location}
+              </p>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-xs font-medium text-muted-foreground md:col-start-2 md:row-span-2 md:row-start-1 md:flex-col md:items-end md:pt-0 md:text-sm">
+                <span className="flex items-center gap-1.5">
+                  <Calendar className="size-3.5 text-yellow-500" />
+                  {edu.startYear} — {edu.endYear}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <BadgePercent className="size-3.5 text-green-500" />
+                  {edu.cgpa}
+                </span>
+              </div>
             </div>
-
-            {/* College and Location */}
-            <p className="text-xs font-medium leading-normal text-muted-foreground md:text-[13px]">
-              {edu.college}, {edu.location}
-            </p>
-
-            {/* Additional Information */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              {/* Mobile Duration */}
-              <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground md:hidden">
-                <Calendar className="size-3.5 text-yellow-500/80" />
-
-                {edu.startYear} — {edu.endYear}
-              </span>
-
-              {/* CGPA */}
-              <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                <BadgePercent className="size-3.5 text-green-500/80" />
-
-                {edu.cgpa}
-              </span>
-            </div>
-          </div>
-        </div>
+          </article>
+        </Fragment>
       ))}
     </div>
   );

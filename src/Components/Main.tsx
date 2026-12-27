@@ -1,3 +1,4 @@
+import { PixelDivider } from "./Ui/pixel-divider";
 import React from "react";
 import Section from "./section";
 import { ProfileHeader, PersonalInfo, MoreInfo } from "./profile-header";
@@ -49,6 +50,7 @@ const MainLayout: React.FC<MainLayoutProps> = () => {
         <Socials />
       </Section>
       <Section>
+        <PixelDivider />
         <Footer />
       </Section>
       

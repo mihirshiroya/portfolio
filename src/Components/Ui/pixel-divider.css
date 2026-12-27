@@ -1,0 +1,31 @@
+.pixel-divider {
+  --divider-line: color-mix(in oklab, var(--muted-foreground) 24%, transparent);
+  background-color: var(--background);
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, var(--divider-line) 4px 5px, transparent 5px 8px);
+  pointer-events: none;
+  user-select: none;
+  position: relative;
+  display: block;
+  flex: none;
+  height: 8px;
+  width: 100%;
+  overflow: hidden;
+  border-block: 1px solid var(--border);
+}
+.pixel-divider-spark {
+  position: absolute;
+  top: 2px;
+  left: 24px;
+  width: 2px;
+  height: 2px;
+  background: var(--muted-foreground);
+  box-shadow: 8px 0 currentColor, 16px 0 currentColor;
+  color: var(--muted-foreground);
+  opacity: .24;
+  animation: pixel-divider-drift 9s steps(8, end) infinite;
+}
+@keyframes pixel-divider-drift { 0%, 100% { transform: translateX(0); opacity: .12; } 50% { transform: translateX(32px); opacity: .4; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-divider-spark { animation: none; }
+}
