@@ -1,0 +1,42 @@
+.city-footer {
+  background: radial-gradient(ellipse at 73% 75%, #ffb65333, transparent 42%),
+    linear-gradient(transparent 25%, #94877b38);
+}
+
+.city-bulbs, .city-beacon {
+  filter: drop-shadow(0 0 3px #ffad44);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .city-rotor, .city-cabin {
+    animation: city-turn 48s linear infinite;
+  }
+
+  /* Cancel the wheel rotation at each suspension point. */
+  .city-cabin { animation-direction: reverse; }
+
+  .city-beacon { animation: city-blink 2s ease-in-out infinite alternate; }
+
+  .city-footer[data-visible="false"] :is(.city-rotor, .city-cabin, .city-beacon) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes city-turn {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes city-blink {
+  to { opacity: .25; }
+}
+
+/* Keep the fixed control above the illustration on narrow screens. */
+@media (max-width: 900px) {
+  body:has(.city-footer[data-visible="true"]) .scroll-to-top {
+    bottom: min(34vw, 260px);
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    color: var(--background);
+  }
+}
