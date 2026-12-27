@@ -40,3 +40,50 @@
     color: var(--background);
   }
 }
+
+/* Move two repeating tiles by exactly one tile height for a seamless loop. */
+@media (prefers-reduced-motion: no-preference) {
+  .city-snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(transparent, black 8%, black 75%, transparent);
+  }
+
+  .city-snow::before,
+  .city-snow::after {
+    content: "";
+    position: absolute;
+    inset: -160px -32px 0;
+    background:
+      radial-gradient(circle at 8% 13%, white 1px, transparent 1.6px),
+      radial-gradient(circle at 31% 65%, white .7px, transparent 1.4px),
+      radial-gradient(circle at 46% 28%, white 1.2px, transparent 2px),
+      radial-gradient(circle at 83% 86%, white 1px, transparent 1.7px),
+      radial-gradient(circle at 72% 41%, white .7px, transparent 1.4px),
+      radial-gradient(circle at 95% 5%, white .8px, transparent 1.5px);
+    background-size: 190px 160px;
+    opacity: .8;
+    animation: snow-drift 8s linear infinite paused;
+  }
+
+  .city-snow::after {
+    background-size: 137px 160px;
+    animation-duration: 13s;
+    animation-delay: -6s;
+    opacity: .48;
+  }
+
+  .city-footer[data-visible="true"] .city-snow::before,
+  .city-footer[data-visible="true"] .city-snow::after {
+    animation-play-state: running;
+  }
+}
+
+@keyframes snow-drift {
+  0% { transform: translate(0, 0); }
+  30% { transform: translate(12px, 48px); }
+  75% { transform: translate(-6px, 120px); }
+  100% { transform: translate(0, 160px); }
+}

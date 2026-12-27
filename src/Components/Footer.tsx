@@ -1,3 +1,5 @@
+import { useTheme } from "../context/ThemeContext";
+import daylight from "../assets/waterfront-day.webp";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import "./footer.css";
@@ -83,9 +85,10 @@ function Wheel() {
 export default function Footer() {
   const footer = useRef<HTMLElement>(null);
   const visible = useInView(footer);
+  const { theme } = useTheme();
   return (
-    <footer ref={footer} className="city-footer relative bg-black" data-visible={visible}>
-      <img src={waterfront} alt="" width="1983" height="793" loading="lazy" className="block w-full" />
+    <footer ref={footer} className="city-footer relative bg-background" data-visible={visible}>
+      <img src={theme === "dark" ? waterfront : daylight} alt="" width="1983" height="793" loading="lazy" className="block w-full" />
       <svg viewBox="0 0 1983 793" className="pointer-events-none absolute inset-0 w-full" aria-hidden="true">
         <defs>
           <radialGradient id="lamp-glow">
@@ -108,6 +111,7 @@ export default function Footer() {
           ))}
         </g>
       </svg>
+      <div className="city-snow" aria-hidden="true" />
     </footer>
   );
 }
