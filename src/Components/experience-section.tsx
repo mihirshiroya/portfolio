@@ -1,11 +1,11 @@
-import { ExperienceThread } from "./thread"
+import { ExperienceThread, type Experience } from "./thread"
 import bigscalLogo from "../assets/bigscal-logo.png";
 import leafdriveLogo from "../assets/leafdrive-logo.png";
 import dominantLogo from "../assets/dominant-logo.png";
 import breifcase from "../assets/breifcase.png";
 
 export function ExperienceSection() {
-  const experiences = [
+  const experiences: Experience[] = [
     {
       id: "4",
       company: "Freelance",
@@ -83,7 +83,7 @@ export function ExperienceSection() {
                 "Improved my understanding of React best practices while working on real project tasks.",
                 "Collaborated with backend teams to streamline API calls and reduce redundant network calls."
               ],
-              tech: [ "React", "Tailwind", "Redux", "RTK Query", "TanStack Query", "Storybook", "Jest"],
+              tech: [ "React", "Tailwind", "Redux", "RtkQuery", "TanstackQuery", "Storybook", "Jest"],
               startDate: "Oct 2025",
               endDate: "Dec 2025",
               level: "detail",
@@ -112,7 +112,7 @@ export function ExperienceSection() {
                 "Learned best practices for writing maintainable and testable code.",
                 "Gained hands-on experience in writing testable components using *Jest*."
               ],
-              tech: ["React", "Tailwind", "MUI", "Redux", "RTK Query", "TanStack Query", "Storybook","Next.js", "Jest"],
+              tech: ["React", "Tailwind", "Mui", "Redux", "RtkQuery", "TanstackQuery", "Storybook","NextJs", "Jest"],
               startDate: "May 2025",
               endDate: "Sep 2025",
               level: "detail",
@@ -194,7 +194,7 @@ export function ExperienceSection() {
                 "Designed MySQL schema for storing user records, vehicle information.",
                 "Gained a strong foundation in backend workflows, API integration, and debugging."
               ],
-              tech: ["Java", "Kotlin", "PHP", "XML", "MySQL"],
+              tech: ["Java", "Kotlin", "Php", "Xml", "MySql"],
               startDate: "May 2021",
               endDate: "April 2022",
               level: "detail",
@@ -207,7 +207,7 @@ export function ExperienceSection() {
   ];
 
   return (
-    <div className="divided-rows divide-y divide-dashed divide-divider">
+    <div className="space-y-7 px-3 py-5 sm:space-y-8 sm:p-6 [--branch:12px] sm:[--branch:20px]">
       {experiences.map((exp) => (
         <ExperienceThread key={exp.id} experience={exp} />
       ))}

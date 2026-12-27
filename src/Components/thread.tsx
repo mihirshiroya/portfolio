@@ -1,93 +1,259 @@
-import { ChevronDown } from "lucide-react";
+import { useId, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import TechStack from "./tech-stack";
 
-interface Period {
+export type Experience = {
+  id: string;
+  company: string;
+  role: string;
   startDate: string;
   endDate: string;
+  replies: Experience[];
+  tech?: string[];
+  logo?: string;
+} & (
+  | { level: "company" | "position"; details: string }
+  | { level: "detail"; details: string[] }
+);
+
+interface ExperienceThreadProps {
+  experience: Experience;
+  depth?: number;
+  isLast?: boolean;
 }
 
-interface Company extends Period {
-  company: string;
-  logo: string;
-  replies: (Period & {
-    id: string;
-    role: string;
-    replies: { details: string[]; tech: string[] }[];
-  })[];
-}
+const containerVariants = {
+  open: {
+    height: "auto",
+    opacity: 1,
+    transition: {
+      duration: 0.2,
+      staggerChildren: 0.04,
+      delayChildren: 0.02,
+    },
+  },
+  closed: {
+    height: 0,
+    opacity: 0,
+    transition: {
+      duration: 0.2,
+      staggerChildren: 0.02,
+      staggerDirection: -1,
+    },
+  },
+};
 
-function Dates({ startDate, endDate }: Period) {
+const childVariants = {
+  open: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.15 },
+  },
+  closed: {
+    opacity: 0,
+    y: -4,
+    transition: { duration: 0.15 },
+  },
+};
+
+const LINE_COLOR = "border-muted-foreground/25";
+
+export function ExperienceThread({
+  experience,
+  depth = 0,
+  isLast = false,
+}: ExperienceThreadProps) {
+  const [isExpanded, setIsExpanded] = useState(true);
+
+  const childrenId = useId();
+  const hasReplies = experience.replies.length > 0;
+
   return (
-    <span className="flex items-center gap-2 text-xs tabular-nums text-muted-foreground">
-      {endDate === "Present" && (
-        <span className="size-1.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/10" />
-      )}
-      {startDate} – {endDate}
-    </span>
-  );
-}
+    <motion.div
+      variants={childVariants}
+      className="relative min-w-0"
+    >
+      {/* Parent Thread Connectors */}
+      {depth > 0 && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 -left-(--branch) w-(--branch)"
+        >
+          {/* Continuous Vertical Line */}
+          {!isLast && (
+            <div
+              className={`absolute -bottom-5 left-0 top-0 border-l ${LINE_COLOR}`}
+            />
+          )}
 
-export function ExperienceThread({ experience }: { experience: Company }) {
-  return (
-    <article className="px-4 py-5 sm:px-6 sm:py-6">
-      <header className="flex items-center gap-3 sm:gap-4">
-        <img
-          src={experience.logo}
-          alt=""
-          className="size-11 shrink-0 rounded-xl border border-divider bg-white object-contain p-1.5 shadow-sm sm:size-12"
-        />
-        <div className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="text-base font-semibold leading-snug tracking-tight sm:text-lg">
-            {experience.company}
-          </h3>
-          <Dates {...experience} />
+          {/* Rounded L-Shaped Connector */}
+          <div
+            className={`absolute left-0 top-0 h-[11px] w-full rounded-bl-[8px] border-b border-l ${LINE_COLOR}`}
+          />
         </div>
-      </header>
-      <div className="ml-[21px] sm:ml-[23px]">
-        {experience.replies.map((position) => {
-          const current = position.endDate === "Present";
-          const separateDates = position.startDate !== experience.startDate ||
-            position.endDate !== experience.endDate;
+      )}
 
-          return (
-            <details
-              key={position.id}
-              open={current}
-              className="group relative pl-6 before:absolute before:inset-y-0 before:left-0 before:border-l before:border-divider last:before:bottom-auto last:before:h-7 sm:pl-10"
+      {/* Experience Header and Content */}
+      <div className="relative flex min-w-0 items-start gap-2">
+        {/* Expand / Collapse Column */}
+        <div className={`relative flex w-5 shrink-0 flex-col items-center ${depth === 0 ? "self-center" : ""}`}>
+          {hasReplies ? (
+            <button
+              type="button"
+              onClick={() => setIsExpanded((prev) => !prev)}
+              aria-expanded={isExpanded}
+              aria-controls={childrenId}
+              aria-label={
+                isExpanded
+                  ? "Collapse experience"
+                  : "Expand experience"
+              }
+              className="relative z-10 flex size-5 items-center justify-center rounded bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 pt-3 [&::-webkit-details-marker]:hidden">
-                <span className="absolute -left-1 top-6 size-[9px] border border-muted-foreground/60 bg-background group-open:border-foreground group-open:bg-foreground" />
-                <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-sm font-medium leading-6">{position.role}</span>
-                  {separateDates && <Dates {...position} />}
-                </span>
-                <span className="grid size-8 shrink-0 place-items-center rounded-full border border-divider text-muted-foreground group-hover:bg-muted group-open:bg-muted">
-                  <ChevronDown aria-hidden className="size-4 group-open:rotate-180 motion-safe:transition-transform" />
-                </span>
-              </summary>
-              {position.replies.map(({ details, tech }) => (
-                <div key={details[0]} className="space-y-4 pt-3">
-                  <ul className="list-disc space-y-2 pl-4 text-sm leading-6 text-foreground/75 marker:text-muted-foreground/60">
-                    {details.map((detail) => (
-                      <li key={detail}>
-                        {detail.split("*").map((part, index) =>
-                          index % 2 ? <strong key={index} className="font-medium text-foreground">{part}</strong> : part
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                  <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">
-                    {tech.map((name) => (
-                      <li key={name} className="rounded-md border border-divider bg-muted/50 px-2 py-1 text-xs font-medium text-foreground/80">
-                        {name}
-                      </li>
+              {isExpanded ? (
+                <ChevronDown className="size-3.5" />
+              ) : (
+                <ChevronRight className="size-3.5" />
+              )}
+            </button>
+          ) : (
+            <div className="relative z-10 flex size-5 items-center justify-center">
+              <span className="size-1.5 rounded-full bg-muted-foreground/60" />
+            </div>
+          )}
+        </div>
+
+        {/* Main Content */}
+        <div className="relative min-w-0 flex-1">
+          {/* Company Level */}
+          {experience.level === "company" && (
+            <div className="flex w-full items-center gap-3">
+              {experience.logo && (
+                <img
+                  src={experience.logo}
+                  alt={experience.company}
+                  className="size-9 shrink-0 rounded-full object-cover md:size-10"
+                />
+              )}
+
+              <div className="grid min-w-0 flex-1 grid-cols-1 gap-x-3 gap-y-1 md:grid-cols-[1fr_auto]">
+                {/* Company Name */}
+                <h3 className="text-sm font-semibold leading-5 text-foreground md:text-base">
+                  {experience.company}
+                </h3>
+
+                {/* Employment Duration */}
+                <p className="text-[11px] font-medium leading-normal text-muted-foreground md:text-right md:text-xs">
+                  {experience.startDate} — {experience.endDate}
+                </p>
+
+                {/* Number of Positions */}
+                <p className="text-[11px] font-medium text-muted-foreground md:text-xs">
+                  Positions: {experience.replies.length}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Position Level */}
+          {experience.level === "position" && (
+            <div className="space-y-1">
+              <h3 className="text-xs font-semibold leading-5 text-foreground md:text-sm">
+                {experience.role}
+              </h3>
+
+              <p className="text-[11px] font-medium leading-normal text-muted-foreground md:text-xs">
+                {experience.startDate} — {experience.endDate}
+              </p>
+            </div>
+          )}
+
+          {/* Detail Level */}
+          {experience.level === "detail" && (
+            <div className="space-y-4">
+              {/* Key Responsibilities */}
+              {experience.details.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="text-xs font-semibold text-foreground md:text-sm">
+                    Key Responsibilities
+                  </h4>
+
+                  <ul className="list-outside list-disc space-y-2 pl-4 marker:text-muted-foreground/60">
+                    {experience.details.map((detail, index) => (
+                      <motion.li
+                        key={index}
+                        variants={childVariants}
+                        className="text-xs leading-relaxed text-muted-foreground md:text-[13px]"
+                      >
+                        {detail}
+                      </motion.li>
                     ))}
                   </ul>
                 </div>
-              ))}
-            </details>
-          );
-        })}
+              )}
+
+              {/* Tech Stack */}
+              {experience.tech && experience.tech.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="text-xs font-semibold text-foreground md:text-sm">
+                    Tech Stack
+                  </h4>
+
+                  <motion.div
+                    variants={childVariants}
+                    className="flex text-xs [&>div]:flex-wrap [&>div]:gap-y-2 [&>div]:-space-x-1"
+                  >
+                    <TechStack items={experience.tech} />
+                  </motion.div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Vertical Connector Below Chevron */}
+        {hasReplies && isExpanded && (
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute bottom-0 left-[10px] ${depth === 0 ? "top-1/2" : "top-5"} border-l ${LINE_COLOR}`}
+          />
+        )}
       </div>
-    </article>
+
+      {/* Expandable Nested Experience Threads */}
+      <AnimatePresence initial={false}>
+        {hasReplies && isExpanded && (
+          <motion.div
+            id={childrenId}
+            key="children"
+            variants={containerVariants}
+            initial="closed"
+            animate="open"
+            exit="closed"
+            className="relative overflow-hidden"
+          >
+            <div className="relative space-y-5 pl-[calc(10px+var(--branch))] pt-3">
+              {/* Connect Parent to First Child */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute left-[10px] top-0 h-3 border-l ${LINE_COLOR}`}
+              />
+
+              {experience.replies.map((reply, index) => (
+                <ExperienceThread
+                  key={reply.id}
+                  experience={reply}
+                  depth={depth + 1}
+                  isLast={
+                    index === experience.replies.length - 1
+                  }
+                />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }

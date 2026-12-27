@@ -1,3 +1,4 @@
+import { Chrome, Network } from "lucide-react";
 
 import {
   SiExpress,
@@ -39,6 +40,10 @@ import {
 const iconMap: Record<string, React.ReactNode> = {
   React: <FaReact className="size-5" />,
   Node: <FaNodeJs className="size-5" />,
+  "Node.js": <FaNodeJs className="size-5" />,
+  "Express.js": <SiExpress className="size-5" />,
+  "Chrome Extension": <Chrome className="size-5" />,
+  "REST APIs": <Network className="size-5" />,
   Express: <SiExpress className="size-5" />,
   MongoDB: <SiMongodb className="size-5" />,
   PostgreSQL: <SiPostgresql className="size-5" />,
