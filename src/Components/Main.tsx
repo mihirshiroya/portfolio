@@ -45,7 +45,6 @@ const MainLayout: React.FC<MainLayoutProps> = () => {
         <Section>
         <ProjectsSection/>
       </Section>
-      <Title title="<Socials/>" />
          <Section>
         <Socials />
       </Section>
