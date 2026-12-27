@@ -83,7 +83,7 @@ export function ExperienceSection() {
                 "Improved my understanding of React best practices while working on real project tasks.",
                 "Collaborated with backend teams to streamline API calls and reduce redundant network calls."
               ],
-              tech: [ "React", "Tailwind", "Redux", "RtkQuery", "TanstackQuery", "Storybook", "Jest"],
+              tech: [ "React", "Tailwind", "Redux", "RTK Query", "TanStack Query", "Storybook", "Jest"],
               startDate: "Oct 2025",
               endDate: "Dec 2025",
               level: "detail",
@@ -112,7 +112,7 @@ export function ExperienceSection() {
                 "Learned best practices for writing maintainable and testable code.",
                 "Gained hands-on experience in writing testable components using *Jest*."
               ],
-              tech: ["React", "Tailwind", "Mui", "Redux", "RtkQuery", "TanstackQuery", "Storybook","NextJs", "Jest"],
+              tech: ["React", "Tailwind", "MUI", "Redux", "RTK Query", "TanStack Query", "Storybook","Next.js", "Jest"],
               startDate: "May 2025",
               endDate: "Sep 2025",
               level: "detail",
@@ -194,7 +194,7 @@ export function ExperienceSection() {
                 "Designed MySQL schema for storing user records, vehicle information.",
                 "Gained a strong foundation in backend workflows, API integration, and debugging."
               ],
-              tech: ["Java", "Kotlin", "Php", "Xml", "MySql"],
+              tech: ["Java", "Kotlin", "PHP", "XML", "MySQL"],
               startDate: "May 2021",
               endDate: "April 2022",
               level: "detail",
@@ -207,8 +207,8 @@ export function ExperienceSection() {
   ];
 
   return (
-    <div className="space-y-6 p-4 overflow-hidden">
-      {experiences.map((exp: any) => (
+    <div className="divided-rows divide-y divide-dashed divide-divider">
+      {experiences.map((exp) => (
         <ExperienceThread key={exp.id} experience={exp} />
       ))}
     </div>
