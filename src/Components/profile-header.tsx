@@ -35,16 +35,9 @@ const PersonalInfo = () => {
       </div>
 
       {/* Personal Information */}
-      <div className="flex min-w-0 flex-1 flex-col divided-rows divide-y divide-dashed divide-divider">
-        {/* Dotted Background */}
-        <div
-          className="relative hidden w-full flex-1 bg-transparent md:block
-          [background-image:radial-gradient(#444000_1px,transparent_1px)]
-          [background-size:10px_10px]"
-        />
-
+      <div className="@container grid min-w-0 flex-1 grid-rows-[1.2fr_1fr] divided-rows divide-y divide-dashed divide-divider">
         {/* Name and Resume */}
-        <div className="flex items-center justify-between gap-2 px-3 py-1.5">
+        <div className="flex items-center justify-between gap-1 px-2 py-1.5 @xs:px-4">
           <div className="flex min-w-0 items-center gap-2">
             {/* Availability Indicator */}
             <span className="relative flex size-1.5 shrink-0">
@@ -52,7 +45,7 @@ const PersonalInfo = () => {
               <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
             </span>
 
-            <h1 className="playfair text-xl font-semibold leading-tight md:text-2xl">
+            <h1 className="playfair text-[clamp(1rem,9cqw,3rem)] font-semibold leading-tight">
               Mihir Shiroya
             </h1>
           </div>
@@ -70,8 +63,8 @@ const PersonalInfo = () => {
         </div>
 
         {/* Professional Title */}
-        <div className="flex items-center px-3 py-2 pl-6">
-          <p className="profile-roles text-xs font-medium leading-relaxed text-muted-foreground md:text-sm">
+        <div className="flex items-center pr-2 py-2 pl-[22px] @xs:pl-[30px]">
+          <p className="profile-roles text-[clamp(0.875rem,6.5cqw,1.625rem)] font-medium leading-snug text-muted-foreground">
             <span className="sr-only">Full-Stack Developer and Design Engineer</span>
             <span aria-hidden="true">Full-Stack Developer</span>
             <span aria-hidden="true">Design Engineer</span>
