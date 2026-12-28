@@ -1,0 +1,33 @@
+.crystal-scout {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 45;
+  pointer-events: none;
+  width: clamp(40px, 5vw, 56px);
+  transform: translate(12px, calc(100vh - 70px));
+  filter: drop-shadow(0 3px 4px #2865ac55);
+}
+
+.scout-fins, .scout-eyes {
+  transform-origin: 32px 33px;
+}
+
+.flying .scout-fins {
+  animation: fin-beat 180ms ease-in-out infinite alternate;
+}
+
+.flying .scout-eyes {
+  animation: scout-blink 400ms 1;
+}
+
+@keyframes fin-beat {
+  to { transform: scaleY(-0.5); }
+}
+
+@keyframes scout-blink {
+  45%, 55% { transform: scaleY(.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-scout { display: none; }
+}

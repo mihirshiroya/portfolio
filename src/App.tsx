@@ -1,3 +1,4 @@
+import CrystalScout from "./Components/crystal-scout";
 import { useEffect, useState } from "react";
 import "./index.css";
 import Navbar from "./Components/Navbar";
@@ -29,6 +30,7 @@ function App() {
           ) : (
             <>
               <Navbar />
+              <CrystalScout />
 
               {/* Page Routing */}
               <Routes>
