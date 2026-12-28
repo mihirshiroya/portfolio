@@ -64,3 +64,18 @@
   48% { transform: translateX(1%) scaleY(1.15) skewX(15deg); }
   to { transform: translateX(8%) skewX(-6deg); opacity: .95; }
 }
+
+.light .profile-aurora {
+  background-image: linear-gradient(110deg, #b0e5e9, #acbdef 48%, #e7d6f6), url("../assets/polar-sky.webp");
+  background-blend-mode: screen;
+}
+
+.light .profile-aurora::before {
+  filter: brightness(1.8);
+}
+
+.light .profile-aurora time {
+  background-color: rgb(255 255 255 / 70%);
+  border-color: rgb(49 64 110 / 22%);
+  color: #192849;
+}
