@@ -1,6 +1,8 @@
 .title-pixels {
   flex: 1;
   min-width: 0;
+  max-width: 25rem;
+  margin-left: auto;
   overflow: hidden;
   position: relative;
   cursor: crosshair;
@@ -10,4 +12,8 @@
 .title-pixels svg {
   display: block;
   max-width: none;
+}
+
+.dark .title-pixels {
+  opacity: 0.55;
 }
