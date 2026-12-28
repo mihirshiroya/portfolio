@@ -22,10 +22,4 @@
   box-shadow: 8px 0 currentColor, 16px 0 currentColor;
   color: var(--muted-foreground);
   opacity: .24;
-  animation: pixel-divider-drift 9s steps(8, end) infinite;
-}
-@keyframes pixel-divider-drift { 0%, 100% { transform: translateX(0); opacity: .12; } 50% { transform: translateX(32px); opacity: .4; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .pixel-divider-spark { animation: none; }
 }

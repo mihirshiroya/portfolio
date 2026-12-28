@@ -9,17 +9,3 @@
   display: block;
   max-width: none;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .title-pixels svg {
-    animation: pixel-tide 24s linear infinite paused;
-  }
-
-  .title-pixels[data-visible="true"] svg {
-    animation-play-state: running;
-  }
-}
-
-@keyframes pixel-tide {
-  to { transform: translateX(-300px); }
-}
