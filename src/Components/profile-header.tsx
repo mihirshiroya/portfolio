@@ -9,10 +9,32 @@ import {
 } from "lucide-react";
 
 import "./profile-roles.css";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import ProfileHeader from "./stamp-banner";
 import indiaflag from "../assets/india-flag.png";
 import pfp from "../assets/pfp.webp";
+
+const indiaTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kolkata",
+  timeStyle: "medium",
+});
+
+function AuroraClock() {
+  const [time, setTime] = useState(() => indiaTime.format());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setTime(indiaTime.format()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="profile-aurora flex items-center justify-end px-2 @xs:px-4">
+      <time dateTime={time} className="border border-white/20 bg-black/40 px-2 py-0.5 font-mono text-xs text-white">
+        {time} IST
+      </time>
+    </div>
+  );
+}
 
 const PersonalInfo = () => {
   return (
@@ -35,7 +57,7 @@ const PersonalInfo = () => {
       </div>
 
       {/* Personal Information */}
-      <div className="@container grid min-w-0 flex-1 grid-rows-[1.2fr_1fr] divided-rows divide-y divide-dashed divide-divider">
+      <div className="@container grid min-w-0 flex-1 grid-rows-[1.35fr_1fr_1fr] divided-rows divide-y divide-dashed divide-divider">
         {/* Name and Resume */}
         <div className="flex items-center justify-between gap-1 px-2 py-1.5 @xs:px-4">
           <div className="flex min-w-0 items-center gap-2">
@@ -45,7 +67,7 @@ const PersonalInfo = () => {
               <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
             </span>
 
-            <h1 className="playfair text-[clamp(1rem,10.75cqw,3.75rem)] font-semibold leading-none tracking-tight">
+            <h1 className="playfair text-[clamp(1rem,9cqw,2.375rem)] font-semibold leading-none tracking-tight">
               Mihir Shiroya
             </h1>
           </div>
@@ -63,14 +85,15 @@ const PersonalInfo = () => {
         </div>
 
         {/* Professional Title */}
-        <div className="flex items-center pr-2 py-2 pl-[22px] @xs:pl-[30px]">
-          <p className="profile-roles text-[clamp(1rem,8cqw,2.25rem)] font-medium leading-tight text-muted-foreground">
+        <div className="flex items-center pr-2 py-1 pl-[22px] @xs:pl-[30px]">
+          <p className="profile-roles text-[clamp(0.875rem,6cqw,1.375rem)] font-medium leading-tight text-muted-foreground">
             <span className="sr-only">Full-Stack Developer and Design Engineer</span>
             <span aria-hidden="true">Full-Stack Developer</span>
             <span aria-hidden="true">Design Engineer</span>
             <span aria-hidden="true">UI Developer</span>
           </p>
         </div>
+        <AuroraClock />
       </div>
     </div>
   );

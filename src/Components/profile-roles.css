@@ -37,3 +37,22 @@
   5%, 33.333% { opacity: 1; transform: translateY(0); }
   38.333%, 100% { opacity: 0; transform: translateY(-105%); }
 }
+
+.profile-aurora {
+  background:
+    radial-gradient(ellipse 25% 150% at 20% 135%, #57ffd2aa, transparent 80%),
+    radial-gradient(ellipse 32% 165% at 42% -55%, #7d83ffdc, transparent 82%),
+    radial-gradient(ellipse 30% 140% at 64% 130%, #d76bff99, transparent 85%),
+    linear-gradient(110deg, #081727, #14344a 28%, #221740 55%, #431525 90%, #210d16);
+  background-size: 125% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-aurora {
+    animation: aurora-drift 12s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes aurora-drift {
+  to { background-position: 100% 50%; }
+}
