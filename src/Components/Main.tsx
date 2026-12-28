@@ -23,6 +23,9 @@ const MainLayout: React.FC<MainLayoutProps> = () => {
         <ProfileHeader />
       </Section>
       <Section>
+        <PixelDivider />
+      </Section>
+      <Section>
         <PersonalInfo />
       </Section>
       <Title title="<About/>" />

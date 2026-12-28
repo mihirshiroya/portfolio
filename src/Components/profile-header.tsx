@@ -57,7 +57,8 @@ const PersonalInfo = () => {
       </div>
 
       {/* Personal Information */}
-      <div className="@container grid min-w-0 flex-1 grid-rows-[1.35fr_1fr_1fr] divided-rows divide-y divide-dashed divide-divider">
+      <div className="@container grid min-w-0 flex-1 grid-rows-[1fr_1.35fr_1fr] divided-rows divide-y divide-dashed divide-divider">
+        <AuroraClock />
         {/* Name and Resume */}
         <div className="flex items-center justify-between gap-1 px-2 py-1.5 @xs:px-4">
           <div className="flex min-w-0 items-center gap-2">
@@ -93,7 +94,6 @@ const PersonalInfo = () => {
             <span aria-hidden="true">UI Developer</span>
           </p>
         </div>
-        <AuroraClock />
       </div>
     </div>
   );
