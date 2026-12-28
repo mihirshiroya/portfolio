@@ -6,52 +6,13 @@ import {
   Cake,
   Palette,
   Download,
-  Sun,
-  Moon,
 } from "lucide-react";
 
 import "./profile-roles.css";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import ProfileHeader from "./stamp-banner";
 import indiaflag from "../assets/india-flag.png";
 import pfp from "../assets/pfp.webp";
-
-const suratTime = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Kolkata",
-  hour: "2-digit",
-  minute: "2-digit",
-});
-
-function LocalTime() {
-  const [time, setTime] = useState(() => suratTime.format());
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setTime(suratTime.format()), 60000 - Date.now() % 60000);
-    return () => window.clearTimeout(timer);
-  }, [time]);
-
-  const hour = Number(time.slice(0, 2));
-  const daytime = hour >= 6 && hour < 18;
-  const Icon = daytime ? Sun : Moon;
-  const accent = daytime ? "text-amber-600 dark:text-amber-400" : "text-indigo-600 dark:text-indigo-300";
-
-  return (
-    <div className="flex flex-1 items-center justify-between gap-2 border-t border-dashed border-divider px-3 py-1 text-xs text-muted-foreground md:order-first md:gap-5 md:border-t-0 md:border-b md:text-sm">
-      <span className="flex items-center gap-2">
-        <Icon aria-hidden="true" className={`size-4 ${accent}`} />
-        <span>Surat<span className="hidden md:inline">, India</span></span>
-      </span>
-      <span aria-hidden="true" className="hidden flex-1 items-center justify-between md:flex">
-        {Array.from({ length: 24 }, (_, i) => (
-          <span key={i} className={`rounded-full bg-current ${i === hour ? `h-5 w-1 ${accent}` : i % 6 === 0 ? "h-3 w-px" : "h-1.5 w-px opacity-50"}`} />
-        ))}
-      </span>
-      <span className="whitespace-nowrap font-mono">
-        <time className="text-foreground">{time}</time> IST
-      </span>
-    </div>
-  );
-}
 
 const PersonalInfo = () => {
   return (
@@ -74,9 +35,16 @@ const PersonalInfo = () => {
       </div>
 
       {/* Personal Information */}
-      <div className="flex min-w-0 flex-1 flex-col divided-rows">
+      <div className="flex min-w-0 flex-1 flex-col divided-rows divide-y divide-dashed divide-divider">
+        {/* Dotted Background */}
+        <div
+          className="relative hidden w-full flex-1 bg-transparent md:block
+          [background-image:radial-gradient(#444000_1px,transparent_1px)]
+          [background-size:10px_10px]"
+        />
+
         {/* Name and Resume */}
-        <div className="flex items-center justify-between gap-2 border-b border-dashed border-divider px-3 py-1.5">
+        <div className="flex items-center justify-between gap-2 px-3 py-1.5">
           <div className="flex min-w-0 items-center gap-2">
             {/* Availability Indicator */}
             <span className="relative flex size-1.5 shrink-0">
@@ -110,7 +78,6 @@ const PersonalInfo = () => {
             <span aria-hidden="true">UI Developer</span>
           </p>
         </div>
-        <LocalTime />
       </div>
     </div>
   );
