@@ -8,6 +8,7 @@ import {
   Download,
 } from "lucide-react";
 
+import { motion } from "framer-motion";
 import "./profile-roles.css";
 import { useEffect, useState, type ReactNode } from "react";
 import ProfileHeader from "./stamp-banner";
@@ -20,17 +21,48 @@ const indiaTime = new Intl.DateTimeFormat("en-GB", {
 });
 
 function AuroraClock() {
-  const [time, setTime] = useState(() => indiaTime.format());
+  const [{ time, previous }, setClock] = useState(() => {
+    const time = indiaTime.format(new Date());
+    return { time, previous: time };
+  });
 
   useEffect(() => {
-    const timer = window.setInterval(() => setTime(indiaTime.format()), 1000);
+    const timer = window.setInterval(() => {
+      const time = indiaTime.format(new Date());
+      setClock(current => ({ time, previous: current.time }));
+    }, 1000);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
     <div className="profile-aurora overflow-hidden flex items-center justify-end px-2 @xs:px-4">
       <time dateTime={time} className="border border-white/20 bg-black/65 px-2 py-0.5 font-mono text-xs text-white">
-        {time} IST
+        <span className="sr-only">{time} IST</span>
+        <span aria-hidden="true" className="flex">
+          {[...time].map((digit, index) => {
+            const old = previous[index];
+            if (digit === old) return <span key={index}>{digit}</span>;
+
+            const rising = digit > old;
+            return (
+              <span key={index} className="grid">
+                <span className="hidden motion-reduce:block">{digit}</span>
+                <span className="h-[1lh] w-[1ch] overflow-hidden motion-reduce:hidden">
+                  <motion.span
+                    key={digit}
+                    className="block whitespace-pre"
+                    initial={{ y: rising ? "0%" : "-50%" }}
+                    animate={{ y: rising ? "-50%" : "0%" }}
+                    transition={{ duration: 0.36, ease: [0.22, 0.85, 0.28, 1] }}
+                  >
+                    {rising ? `${old}\n${digit}` : `${digit}\n${old}`}
+                  </motion.span>
+                </span>
+              </span>
+            );
+          })}
+          <span className="ml-[1ch]">IST</span>
+        </span>
       </time>
     </div>
   );
