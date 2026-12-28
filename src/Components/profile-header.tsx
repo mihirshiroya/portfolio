@@ -28,8 +28,8 @@ function AuroraClock() {
   }, []);
 
   return (
-    <div className="profile-aurora flex items-center justify-end px-2 @xs:px-4">
-      <time dateTime={time} className="border border-white/20 bg-black/40 px-2 py-0.5 font-mono text-xs text-white">
+    <div className="profile-aurora overflow-hidden flex items-center justify-end px-2 @xs:px-4">
+      <time dateTime={time} className="border border-white/20 bg-black/65 px-2 py-0.5 font-mono text-xs text-white">
         {time} IST
       </time>
     </div>

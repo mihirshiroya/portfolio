@@ -39,20 +39,28 @@
 }
 
 .profile-aurora {
-  background:
-    radial-gradient(ellipse 25% 150% at 20% 135%, #57ffd2aa, transparent 80%),
-    radial-gradient(ellipse 32% 165% at 42% -55%, #7d83ffdc, transparent 82%),
-    radial-gradient(ellipse 30% 140% at 64% 130%, #d76bff99, transparent 85%),
-    linear-gradient(110deg, #081727, #14344a 28%, #221740 55%, #431525 90%, #210d16);
-  background-size: 125% 100%;
+  position: relative;
+  isolation: isolate;
+  background: #050b20 url("../assets/polar-sky.webp") center / max(100%, 480px) 100%;
+}
+
+.profile-aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12%;
+  z-index: -1;
+  background: url("../assets/polar-veil.webp") center / max(100%, 420px) 100%;
+  mix-blend-mode: screen;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .profile-aurora {
-    animation: aurora-drift 12s ease-in-out infinite alternate;
+  .profile-aurora::before {
+    animation: aurora-drift 14s ease-in-out infinite alternate;
   }
 }
 
 @keyframes aurora-drift {
-  to { background-position: 100% 50%; }
+  from { transform: translateX(-8%) skewX(-12deg); opacity: .8; }
+  48% { transform: translateX(1%) scaleY(1.15) skewX(15deg); }
+  to { transform: translateX(8%) skewX(-6deg); opacity: .95; }
 }
