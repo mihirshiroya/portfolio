@@ -1,3 +1,4 @@
+import { shatter, type Pixel } from "./pixel-shatter";
 import { useMemo } from "react";
 import { PixelDivider } from "./Ui/pixel-divider";
 import Section from "./section";
@@ -13,6 +14,7 @@ function pixelPaths(title: string) {
     return seed / 4294967296;
   }
 
+  const pixels: Pixel[] = [];
   const paths = colors.map(() => "");
   const peaks = Array.from({ length: 54 }, (_, i) => 2 + random() * (i % 3 ? 6 : 13));
   for (let x = 0; x < 256; x++) {
@@ -22,25 +24,31 @@ function pixelPaths(title: string) {
       const noise = random();
       if (noise < y * .02) continue;
       const shade = y >= 10 || noise > .98 ? 3 : noise > .86 ? 2 : y > 4 || noise > .58 ? 1 : 0;
+      pixels.push({ x: x * 3, y: y * 3, color: colors[shade] });
       paths[shade] += `M${x * 3} ${y * 3}h3v3h-3Z`;
     }
   }
-  return paths;
+  return { paths, pixels };
 }
 
 export default function Title({ title }: { title: string }) {
-  const paths = useMemo(() => pixelPaths(title), [title]);
+  const { paths, pixels } = useMemo(() => pixelPaths(title), [title]);
 
   return (
     <Section>
       <PixelDivider />
       <h2 className="flex items-center gap-4 pl-4 text-2xl font-bold playfair">
         <span className="shrink-0 py-2">{title}</span>
-        <span className="title-pixels" aria-hidden="true">
+        <button
+          type="button"
+          className="title-pixels"
+          aria-label={`Shatter ${title} pixels with sound`}
+          onClick={event => shatter(event, pixels)}
+        >
           <svg width="768" height="48" shapeRendering="crispEdges">
             {paths.map((d, index) => <path key={colors[index]} d={d} fill={colors[index]} />)}
           </svg>
-        </span>
+        </button>
       </h2>
       <PixelDivider />
     </Section>

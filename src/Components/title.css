@@ -2,6 +2,8 @@
   flex: 1;
   min-width: 0;
   overflow: hidden;
+  position: relative;
+  cursor: crosshair;
   mask-image: linear-gradient(to right, transparent, black 35%);
 }
 
