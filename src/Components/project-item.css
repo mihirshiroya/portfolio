@@ -1,0 +1,62 @@
+.project-card {
+  --logo-size: 3rem;
+  --trunk: calc(.75rem + var(--logo-size) / 2);
+  --branch: 1.5rem;
+  --project-gap: .75rem;
+}
+
+@media (min-width: 48rem) {
+  .project-card {
+    --logo-size: 4rem;
+    --branch: 3rem;
+    --project-gap: 1rem;
+  }
+}
+
+/* Follow the centered logo even when the summary wraps. */
+.project-header:has([aria-expanded="true"])::after {
+  content: "";
+  position: absolute;
+  left: var(--trunk);
+  top: calc(50% + var(--logo-size) / 2 + .25rem);
+  bottom: 0;
+  background: var(--color-divider);
+  width: 1px;
+}
+
+.project-tree {
+  margin-left: var(--trunk);
+}
+
+.project-tree > div {
+  position: relative;
+  padding-left: var(--branch);
+  padding-top: var(--project-gap);
+  --node: calc(var(--project-gap) + .625rem);
+}
+
+.project-tree > div:first-child {
+  padding-top: .25rem;
+  --node: 1.125rem;
+}
+
+@media (min-width: 48rem) {
+  .project-tree > div:not(:first-child) {
+    --node: calc(var(--project-gap) + .75rem);
+  }
+}
+
+.project-tree > div::before,
+.project-tree > div:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-left: 1px solid var(--color-divider);
+}
+
+.project-tree > div::before {
+  height: var(--node);
+  width: calc(var(--branch) - .375rem);
+  border-bottom: 1px solid var(--color-divider);
+  border-bottom-left-radius: .625rem;
+}

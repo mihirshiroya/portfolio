@@ -14,6 +14,7 @@ import {
   easeOut,
   motion,
 } from "framer-motion";
+import "./project-item.css";
 import TechStack from "./tech-stack";
 
 interface ProjectCardProps {
@@ -88,15 +89,14 @@ export default function ProjectCard({
   const contentId = useId();
 
   return (
-    <div className="bg-background">
+    <div className="project-card bg-background">
       {/* Project Header */}
-      <div className="flex items-center gap-3 px-3 py-3 md:gap-4">
+      <div className="project-header relative flex items-center gap-3 px-3 py-3 md:gap-4">
         {/* Project Logo */}
         <div
           className="
-            relative flex size-12 shrink-0 items-center
+            relative flex size-[var(--logo-size)] shrink-0 items-center
             justify-center overflow-hidden rounded-md
-            md:size-16
             [&_svg]:size-full
           "
         >
@@ -157,16 +157,10 @@ export default function ProjectCard({
             exit="exit"
             className="overflow-hidden"
           >
-            <div
-              className="
-                space-y-3 border-t border-dashed
-                border-divider
-                px-3 py-3 md:space-y-4 md:px-4
-              "
-            >
+            <div className="project-tree pb-3 pr-3 md:pr-4">
               {/* Project Overview */}
               <motion.div variants={childVariants}>
-                <div className="mb-1.5 flex items-center justify-between gap-2">
+                <div className="mb-1.5 flex min-h-7 items-center justify-between gap-2">
                   <h4 className="playfair flex items-center gap-1.5 text-sm font-semibold text-foreground md:text-base">
                     <BadgeInfo className="size-3.5 shrink-0 text-muted-foreground md:size-4" />
 
