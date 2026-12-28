@@ -4,7 +4,7 @@
   overflow: hidden;
   position: relative;
   cursor: crosshair;
-  mask-image: linear-gradient(to right, transparent, black 35%);
+  mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 15%) 30%, rgb(0 0 0 / 55%) 65%, black 95%);
 }
 
 .title-pixels svg {
