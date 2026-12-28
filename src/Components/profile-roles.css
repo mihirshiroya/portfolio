@@ -1,0 +1,39 @@
+.profile-roles {
+  display: grid;
+  overflow: hidden;
+}
+
+.profile-roles > [aria-hidden] {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: 0;
+}
+
+.profile-roles > .sr-only + span {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-roles > [aria-hidden] {
+    animation: role-rise 12s cubic-bezier(.22, .8, .26, 1) infinite;
+    animation-delay: -0.6s;
+  }
+
+  .profile-roles > [aria-hidden] + span {
+    animation-delay: 3.4s;
+  }
+
+  .profile-roles > [aria-hidden] + span + span {
+    animation-delay: 7.4s;
+  }
+
+  .profile-roles:hover > span {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes role-rise {
+  0% { opacity: 0; transform: translateY(105%); }
+  5%, 33.333% { opacity: 1; transform: translateY(0); }
+  38.333%, 100% { opacity: 0; transform: translateY(-105%); }
+}

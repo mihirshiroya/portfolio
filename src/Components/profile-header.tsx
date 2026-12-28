@@ -8,6 +8,7 @@ import {
   Download,
 } from "lucide-react";
 
+import "./profile-roles.css";
 import type { ReactNode } from "react";
 import ProfileHeader from "./stamp-banner";
 import indiaflag from "../assets/india-flag.png";
@@ -70,8 +71,11 @@ const PersonalInfo = () => {
 
         {/* Professional Title */}
         <div className="flex items-center px-3 py-2 pl-6">
-          <p className="text-xs font-medium leading-relaxed text-muted-foreground md:text-sm">
-            Full-Time Software Engineer | Part-Time Design Engineer
+          <p className="profile-roles text-xs font-medium leading-relaxed text-muted-foreground md:text-sm">
+            <span className="sr-only">Full-Stack Developer and Design Engineer</span>
+            <span aria-hidden="true">Full-Stack Developer</span>
+            <span aria-hidden="true">Design Engineer</span>
+            <span aria-hidden="true">UI Developer</span>
           </p>
         </div>
       </div>
