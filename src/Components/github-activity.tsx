@@ -87,7 +87,7 @@ export default function GitHubActivity() {
                 <path d={piece(i, days.length)} transform={`translate(${x} ${y})`}
                   className="cursor-pointer fill-foreground stroke-background"
                   fillOpacity={selected?.index === i ? 0 : shades[day.level]}
-                  strokeWidth="1.15" strokeLinejoin="round"
+                  strokeWidth="2" strokeLinejoin="round"
                   aria-label={describe(day)}
                   onPointerEnter={e => { if (e.pointerType !== "touch") show(i, e.currentTarget); }}
                   onPointerLeave={() => select(undefined)}
