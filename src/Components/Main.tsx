@@ -1,3 +1,4 @@
+import GitHubActivity from "./github-activity";
 import { PixelDivider } from "./Ui/pixel-divider";
 import React from "react";
 import Section from "./section";
@@ -47,6 +48,10 @@ const MainLayout: React.FC<MainLayoutProps> = () => {
          <Title title="<Projects/>" />
         <Section>
         <ProjectsSection/>
+      </Section>
+      <Title title="<GitHub Activity/>" />
+      <Section>
+        <GitHubActivity />
       </Section>
       <Title title="<Socials/>" />
       <Section>
