@@ -1,0 +1,14 @@
+@media (prefers-reduced-motion: no-preference) {
+  .footer-pennant {
+    transform-origin: 0 0;
+    animation: pennant-breeze 4s ease-in-out infinite;
+  }
+}
+
+@keyframes pennant-breeze {
+  0%, 100% { transform: skewX(3deg); }
+  32% { transform: skewX(14deg) scaleY(.94); }
+  52% { transform: skewX(6deg) scaleY(.99); }
+  68% { transform: skewX(10deg) scaleY(.96); }
+  85% { transform: skewX(-2deg); }
+}
