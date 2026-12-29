@@ -6,8 +6,11 @@ export default function Footer() {
       <div className="relative isolate py-20">
         <div
           aria-hidden="true"
-          className="absolute bottom-0 z-20 h-[900px] w-full translate-y-[90%] rounded-full border border-dashed border-divider bg-background shadow-2xl shadow-red-600"
-        />
+          className="absolute bottom-0 z-20 h-[900px] w-full translate-y-[90%] rounded-full bg-linear-to-r from-red-500 from-45% to-blue-500 to-55%"
+        >
+          <div className="absolute inset-0 rounded-full [background:inherit] opacity-70 blur-xl" />
+          <div className="absolute inset-0 rounded-full border border-dashed border-divider bg-background" />
+        </div>
         <div className="container mx-auto translate-y-1 text-center">
           <h2 className="playfair bg-gradient-to-b from-neutral-600 via-neutral-700 to-neutral-800 bg-clip-text text-[min(14vw,3rem)] font-bold leading-none text-transparent md:text-6xl [.dark_&]:from-neutral-300 [.dark_&]:via-neutral-500">
             Mihir Shiroya

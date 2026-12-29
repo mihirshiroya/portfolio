@@ -1,152 +1,51 @@
 import { FaReact, FaNodeJs, FaJava, FaFigma } from "react-icons/fa";
-import { RiTailwindCssFill, RiFirebaseLine } from "react-icons/ri";
-import { SiExpress, SiMongodb, SiPostgresql,SiDotnet  } from "react-icons/si";
 import {
-  TbBrandJavascript,
-  TbBrandTypescript,
-  TbBrandKotlin,
-  TbBrandNextjs,
-  TbBrandCSharp 
-} from "react-icons/tb";
-import { SkillCard } from "./skill-card";
+  SiDotnet, SiExpress, SiFirebase, SiJavascript, SiJest, SiKotlin,
+  SiMongodb, SiNextdotjs, SiPostgresql, SiRedux, SiStorybook,
+  SiTailwindcss, SiTypescript,
+} from "react-icons/si";
+import { TbBrandCSharp } from "react-icons/tb";
 
-const SkillSection = () => {
+const groups = [
+  ["Languages", [
+    ["TypeScript", SiTypescript], ["JavaScript", SiJavascript],
+    ["Java", FaJava], ["Kotlin", SiKotlin], ["C#", TbBrandCSharp],
+  ]],
+  ["Frontend", [
+    ["React", FaReact], ["Next.js", SiNextdotjs],
+    ["Tailwind CSS", SiTailwindcss], ["Redux", SiRedux],
+  ]],
+  ["Backend", [
+    ["Node.js", FaNodeJs], ["Express.js", SiExpress], [".NET", SiDotnet],
+  ]],
+  ["Databases", [
+    ["PostgreSQL", SiPostgresql], ["MongoDB", SiMongodb], ["Firebase", SiFirebase],
+  ]],
+  ["Testing & Tools", [["Jest", SiJest], ["Storybook", SiStorybook]]],
+  ["Design", [["Figma", FaFigma]]],
+] as const;
+
+export default function SkillSection() {
   return (
-    <div className="@container">
-      <div className="h-fit grid grid-cols-1 grid-rows-1  @min-[475px]:grid-cols-2 @min-[768px]:grid-cols-3">
-        <div className="p-4">
-          <SkillCard
-            title="REACT JS"
-            icon={<FaReact />}
-            color="#61dafb"
-            progress={80}
-          />
+    <dl aria-label="Skills" className="divide-y divide-divider">
+      {groups.map(([category, skills], index) => (
+        <div key={category} className="grid sm:grid-cols-[10rem_1fr]">
+          <dt className="flex items-center gap-2 px-4 pt-3 text-sm font-medium sm:border-r sm:border-dashed sm:border-divider sm:py-3">
+            <span aria-hidden="true" className="font-mono text-muted-foreground">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            {category}
+          </dt>
+          <dd className="flex flex-wrap items-center gap-1.5 px-4 pt-2 pb-3 sm:py-4">
+            {skills.map(([name, Icon]) => (
+              <span key={name} className="inline-flex items-center gap-1.5 rounded-full border border-divider bg-foreground/5 px-2 py-1 font-mono text-xs leading-4">
+                <Icon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+                {name}
+              </span>
+            ))}
+          </dd>
         </div>
-
-        <div className="p-4">
-          <SkillCard
-            title="NODE JS"
-            icon={<FaNodeJs />}
-            color="#3c873a"
-            progress={70}
-          />
-        </div>
-
-        <div className="p-4">
-          <SkillCard
-            title="TAILWIND CSS"
-            icon={<RiTailwindCssFill />}
-            color="#38bdf8"
-            progress={90}
-          />
-        </div>
-        <div className="p-4">
-          <SkillCard
-            title="EXPRESS JS"
-            icon={<SiExpress />}
-            color="#64748B"
-            progress={75}
-          />
-        </div>
-
-        <div className="p-4">
-          <SkillCard
-            title="MONGODB"
-            icon={<SiMongodb />}
-            color="#4ea94b"
-            progress={70}
-          />
-        </div>
-        <div className="p-4">
-          <SkillCard
-            title="POSTGRESQL"
-            icon={<SiPostgresql className="size-10" />}
-            color="#336791"
-            progress={70}
-          />
-        </div>
-
-        <div className="p-4">
-          <SkillCard
-            title="JAVASCRIPT"
-            icon={<TbBrandJavascript />}
-            color="#f7df1e"
-            progress={85}
-          />
-        </div>
-        <div className="p-4">
-          <SkillCard
-            title="TYPESCRIPT"
-            icon={<TbBrandTypescript />}
-            color="#3178c6"
-            progress={80}
-          />
-        </div>
-
-        <div className="p-4">
-          <SkillCard
-            title="JAVA"
-            icon={<FaJava />}
-            color="#f89820"
-            progress={70}
-          />
-        </div>
-        <div className="p-4">
-          <SkillCard
-            title="KOTLIN"
-            icon={<TbBrandKotlin />}
-            color="#7f52ff"
-            progress={70}
-          />
-        </div>
-
-        <div className="p-4">
-          <SkillCard
-            title="NEXT JS"
-            icon={<TbBrandNextjs />}
-            color="#64748B"
-            progress={70}
-          />
-        </div>
-        <div className="p-4">
-          <SkillCard
-            title="FIREBASE"
-            icon={<RiFirebaseLine />}
-            color="#ffca28"
-            progress={70}
-          />
-        </div>
-
-        <div className="p-4">
-          <SkillCard
-            title="FIGMA"
-            icon={<FaFigma />}
-            color="#1ABCFE"
-            progress={75}
-          />
-        </div>
-
-        <div className="p-4">
-  <SkillCard
-    title="C#"
-    icon={<TbBrandCSharp />}
-    color="#68217A"
-    progress={70}
-  />
-</div>
-
-<div className="p-4">
-  <SkillCard
-    title=".NET"
-    icon={<SiDotnet />}
-    color="#512BD4"
-    progress={70}
-  />
-</div>
-     
-      </div>
-    </div>
+      ))}
+    </dl>
   );
-};
-
-export default SkillSection;
+}
