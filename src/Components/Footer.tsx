@@ -2,16 +2,17 @@ import "./bunting.css";
 
 export default function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-background pt-14 pb-[calc(22vw+5rem)] sm:pb-[calc(16vw+4rem)] lg:pb-32 text-center text-[min(12vw,5.75rem)] md:pt-20">
-      <h2 className="playfair bg-gradient-to-b from-foreground to-muted-foreground bg-clip-text text-[1em] font-normal opacity-65 leading-tight text-transparent">
-        Mihir Shiroya
-      </h2>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 -mt-[0.45em] aspect-[2/1] w-[125%] -translate-x-1/2"
-      >
-        <div className="absolute inset-0 rounded-[50%] bg-linear-to-r from-red-500 from-45% to-blue-500 to-55% opacity-60 blur-[0.28em]" />
-        <div className="absolute inset-0 rounded-[50%] border border-dashed border-divider bg-background" />
+    <footer className="relative isolate w-full overflow-hidden bg-background pb-[22vw] sm:pb-[16vw] lg:pb-16">
+      <div className="relative isolate py-20">
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 z-20 h-[900px] w-full translate-y-[90%] rounded-full border border-dashed border-divider bg-background shadow-2xl shadow-red-600"
+        />
+        <div className="container mx-auto translate-y-1 text-center">
+          <h2 className="playfair bg-gradient-to-b from-neutral-600 via-neutral-700 to-neutral-800 bg-clip-text text-[min(14vw,3rem)] font-bold leading-none text-transparent md:text-6xl [.dark_&]:from-neutral-300 [.dark_&]:via-neutral-500">
+            Mihir Shiroya
+          </h2>
+        </div>
       </div>
       <Bunting />
     </footer>
