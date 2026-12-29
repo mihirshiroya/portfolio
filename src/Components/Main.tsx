@@ -1,3 +1,4 @@
+import KeywordBands from "./keyword-bands";
 import GitHubActivity from "./github-activity";
 import { PixelDivider } from "./Ui/pixel-divider";
 import React from "react";
@@ -59,6 +60,7 @@ const MainLayout: React.FC<MainLayoutProps> = () => {
       </Section>
       <Section>
         <PixelDivider />
+        <KeywordBands />
         <Footer />
       </Section>
       
