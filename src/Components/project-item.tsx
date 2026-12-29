@@ -2,9 +2,6 @@ import { useId, useState } from "react";
 import type { ReactNode } from "react";
 import {
   ChevronDown,
-  TextAlignStart,
-  Cpu,
-  BadgeInfo,
   Link,
   Github,
   SquarePlay,
@@ -161,9 +158,7 @@ export default function ProjectCard({
               {/* Project Overview */}
               <motion.div variants={childVariants}>
                 <div className="mb-1.5 flex min-h-7 items-center justify-between gap-2">
-                  <h4 className="playfair flex items-center gap-1.5 text-sm font-semibold text-foreground md:text-[0.9375rem]">
-                    <BadgeInfo className="size-3.5 shrink-0 text-muted-foreground md:size-4" />
-
+                  <h4 className="playfair text-sm font-semibold text-foreground md:text-[0.9375rem]">
                     Overview
                   </h4>
 
@@ -207,9 +202,7 @@ export default function ProjectCard({
               {/* Key Features */}
               {details && details.length > 0 && (
                 <motion.div variants={childVariants}>
-                  <h4 className="playfair mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-foreground md:text-[0.9375rem]">
-                    <TextAlignStart className="size-3.5 shrink-0 text-muted-foreground md:size-4" />
-
+                  <h4 className="playfair mb-1.5 text-sm font-semibold text-foreground md:text-[0.9375rem]">
                     Key Features
                   </h4>
 
@@ -235,9 +228,7 @@ export default function ProjectCard({
               {/* Tech Stack */}
               {technologies.length > 0 && (
                 <motion.div variants={childVariants}>
-                  <h4 className="playfair mb-2 flex items-center gap-1.5 text-sm font-semibold text-foreground md:text-[0.9375rem]">
-                    <Cpu className="size-3.5 shrink-0 text-muted-foreground md:size-4" />
-
+                  <h4 className="playfair mb-2 text-sm font-semibold text-foreground md:text-[0.9375rem]">
                     Tech Stack
                   </h4>
 

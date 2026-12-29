@@ -53,7 +53,7 @@ export function EducationSection({
   education,
 }: EducationSectionProps) {
   return (
-    <div className="w-full">
+    <div className="w-full divide-y divide-dashed divide-divider">
       {education.map((edu) => (
         <article key={edu.id} className="flex items-start gap-3 px-4 py-5 sm:items-center sm:gap-4 sm:p-6">
           <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-divider bg-transparent sm:size-14">
