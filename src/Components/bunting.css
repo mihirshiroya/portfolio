@@ -7,8 +7,34 @@
 
 @keyframes pennant-breeze {
   0%, 100% { transform: skewX(3deg); }
-  32% { transform: skewX(14deg) scaleY(.94); }
-  52% { transform: skewX(6deg) scaleY(.99); }
-  68% { transform: skewX(10deg) scaleY(.96); }
+  32% { transform: skewX(6deg) scaleY(.94); }
+  52% { transform: skewX(2deg) scaleY(.99); }
+  68% { transform: skewX(4deg) scaleY(.96); }
   85% { transform: skewX(-2deg); }
+}
+
+@font-face {
+  font-family: "Flag Tibetan";
+  src: url("../assets/tibetan.woff") format("woff");
+}
+
+.prayer-flags {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 2px #0003);
+}
+
+.prayer-flags [lang="bo"] {
+  font-family: "Flag Tibetan", serif;
+}
+
+@media (width < 40rem) {
+  .prayer-flags { bottom: 5rem; }
+}
+
+@media (40rem <= width < 64rem) {
+  .prayer-flags { bottom: 4rem; }
 }
