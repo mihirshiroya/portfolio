@@ -37,10 +37,13 @@ export function shatter(event: MouseEvent<HTMLButtonElement>, pixels: Pixel[]) {
   const rect = button.getBoundingClientRect();
   const hit = event.detail ? event.clientX - rect.left : rect.width / 2;
   const canvas = document.createElement("canvas");
-  canvas.width = Math.ceil(rect.width);
-  canvas.height = 48;
-  canvas.style.height = "100%";
-  canvas.className = "absolute inset-0 pointer-events-none";
+  // Match the visible SVG crop on both axes, including fractional mobile widths.
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(rect.width * ratio);
+  canvas.height = Math.round(rect.height * ratio);
+  canvas.className = "absolute inset-0 size-full pointer-events-none";
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / svg.viewBox.baseVal.height;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
@@ -55,7 +58,7 @@ export function shatter(event: MouseEvent<HTMLButtonElement>, pixels: Pixel[]) {
   svg.style.visibility = "hidden";
   const start = performance.now();
   const draw = (now: number) => {
-    const elapsed = now - start;
+    const elapsed = Math.max(0, now - start);
     if (!button.isConnected || elapsed >= 1050 + rect.width * 0.45) {
       canvas.remove();
       svg.style.visibility = "";
@@ -63,14 +66,17 @@ export function shatter(event: MouseEvent<HTMLButtonElement>, pixels: Pixel[]) {
     }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const p of shards) {
-      // The blast travels outward, then the fragments snap back in a second wave.
       const age = elapsed - p.delay;
-      const rebuilding = age > 650;
-      const t = rebuilding ? Math.max(0, (1050 - age) / 400) : Math.max(0, age / 650);
+      const progress = age > 650 ? Math.max(0, (1050 - age) / 400) : Math.max(0, age / 650);
+      // Decelerate into the original pixel grid before showing the static layer.
+      const t = age > 650 ? progress * progress : progress;
       ctx.globalAlpha = 1 - t;
       ctx.fillStyle = age > 0 && age < 65 ? "#ffbc62" : p.color;
-      ctx.fillRect(Math.round(p.x + p.dx * t),
-        Math.round(p.y + p.dy * t + 85 * t * t), 3, 3);
+      const x = (p.x + p.dx * t) * scaleX;
+      const y = (p.y + p.dy * t + 85 * t * t) * scaleY;
+      ctx.fillRect(Math.round(x), Math.round(y),
+        Math.round(x + 3 * scaleX) - Math.round(x),
+        Math.round(y + 3 * scaleY) - Math.round(y));
     }
     requestAnimationFrame(draw);
   };
