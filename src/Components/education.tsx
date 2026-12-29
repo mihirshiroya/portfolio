@@ -72,7 +72,7 @@ export function EducationSection({
             )}
           </div>
           <div className="grid min-w-0 flex-1 gap-x-4 gap-y-1.5 md:grid-cols-[1fr_auto] md:items-center">
-            <h3 className="playfair text-base font-semibold leading-snug md:text-lg">
+            <h3 className="playfair text-base font-semibold leading-snug md:text-base">
               {edu.degree}
             </h3>
             <p className="text-sm text-muted-foreground md:col-start-1 md:row-start-2">

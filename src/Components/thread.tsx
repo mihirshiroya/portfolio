@@ -67,7 +67,7 @@ export function ExperienceThread({ experience }: ExperienceThreadProps) {
           {/* Key Responsibilities */}
           {experience.details.length > 0 && (
             <div className="space-y-2">
-              <h4 className="text-sm font-semibold text-foreground md:text-base">
+              <h4 className="text-sm font-semibold text-foreground md:text-[0.9375rem]">
                 Key Responsibilities
               </h4>
               <ul className="list-outside list-disc space-y-2 pl-4 marker:text-muted-foreground/60">
@@ -75,7 +75,7 @@ export function ExperienceThread({ experience }: ExperienceThreadProps) {
                   <motion.li
                     key={index}
                     variants={childVariants}
-                    className="text-sm leading-relaxed text-muted-foreground md:text-base"
+                    className="text-sm leading-relaxed text-muted-foreground md:text-[0.9375rem]"
                   >
                     {detail}
                   </motion.li>
@@ -86,7 +86,7 @@ export function ExperienceThread({ experience }: ExperienceThreadProps) {
           {/* Tech Stack */}
           {experience.tech && experience.tech.length > 0 && (
             <div className="space-y-2">
-              <h4 className="text-sm font-semibold text-foreground md:text-base">
+              <h4 className="text-sm font-semibold text-foreground md:text-[0.9375rem]">
                 Tech Stack
               </h4>
               <motion.div
@@ -133,7 +133,7 @@ export function ExperienceThread({ experience }: ExperienceThreadProps) {
             <img src={experience.logo} alt="" className="size-9 shrink-0 rounded-full object-cover md:size-10" />
           )}
           <span className={`flex min-w-0 flex-1 flex-col gap-1 ${company ? "md:flex-row md:items-center md:justify-between" : ""}`}>
-            <span className={`font-semibold leading-6 ${company ? "text-base md:text-lg" : "text-sm md:text-base"}`}>
+            <span className={`font-semibold leading-6 ${company ? "text-base" : "text-sm md:text-[0.9375rem]"}`}>
               {company ? experience.company : experience.role}
             </span>
             <span className="shrink-0 text-xs font-medium text-muted-foreground md:text-sm">

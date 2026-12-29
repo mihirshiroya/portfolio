@@ -37,15 +37,15 @@ export default function Title({ title }: { title: string }) {
   return (
     <Section>
       <PixelDivider />
-      <h2 className="flex items-center gap-4 pl-4 text-2xl font-bold playfair">
-        <span className="shrink-0 py-2">{title}</span>
+      <h2 className="flex items-center gap-4 pl-4 text-xl font-bold playfair">
+        <span className="shrink-0 py-1.5">{title}</span>
         <button
           type="button"
           className="title-pixels"
           aria-label={`Shatter ${title} pixels with sound`}
           onClick={event => shatter(event, pixels)}
         >
-          <svg width="768" height="48" shapeRendering="crispEdges">
+          <svg width="768" height="42" viewBox="0 0 768 48" preserveAspectRatio="none" shapeRendering="crispEdges">
             {paths.map((d, index) => <path key={colors[index]} d={d} fill={colors[index]} />)}
           </svg>
         </button>

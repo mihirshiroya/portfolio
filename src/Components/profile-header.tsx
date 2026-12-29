@@ -100,7 +100,7 @@ const PersonalInfo = () => {
               <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
             </span>
 
-            <h1 className="playfair text-[clamp(1rem,9cqw,2.375rem)] font-semibold leading-none tracking-tight">
+            <h1 className="playfair text-[clamp(1rem,9cqw,2rem)] font-semibold leading-none tracking-tight">
               Mihir Shiroya
             </h1>
           </div>
@@ -119,7 +119,7 @@ const PersonalInfo = () => {
 
         {/* Professional Title */}
         <div className="flex items-center pr-2 py-1 pl-[22px] @xs:pl-[30px]">
-          <p className="profile-roles text-[clamp(0.875rem,6cqw,1.375rem)] font-medium leading-tight text-muted-foreground">
+          <p className="profile-roles text-[clamp(0.875rem,6cqw,1.125rem)] font-medium leading-tight text-muted-foreground">
             <span className="sr-only">Full-Stack Developer and Design Engineer</span>
             <span aria-hidden="true">Full-Stack Developer</span>
             <span aria-hidden="true">Design Engineer</span>
@@ -134,34 +134,34 @@ const PersonalInfo = () => {
 const MoreInfo = () => {
   return (
     <div className="@container">
-      <div className="my-2 grid w-full grid-cols-1 gap-x-3 gap-y-1 @min-[540px]:grid-cols-2">
+      <div className="my-1.5 grid w-full grid-cols-1 gap-x-3 gap-y-1 @min-[540px]:grid-cols-2">
         <RoleItem
-          icon={<Code className="size-3.5 md:size-4" />}
+          icon={<Code className="size-3.5" />}
           title="Full Stack Developer"
         />
 
         <RoleItem
-          icon={<Palette className="size-3.5 md:size-4" />}
+          icon={<Palette className="size-3.5" />}
           title="Design Engineer"
         />
 
         <RoleItem
-          icon={<MapPin className="size-3.5 md:size-4" />}
+          icon={<MapPin className="size-3.5" />}
           title="Surat_Gujarat_India"
         />
 
         <RoleItem
-          icon={<Phone className="size-3.5 md:size-4" />}
+          icon={<Phone className="size-3.5" />}
           title="97269 30172"
         />
 
         <RoleItem
-          icon={<Mail className="size-3.5 md:size-4" />}
+          icon={<Mail className="size-3.5" />}
           title="Mihirshiroya785@gmail.com"
         />
 
         <RoleItem
-          icon={<Cake className="size-3.5 md:size-4" />}
+          icon={<Cake className="size-3.5" />}
           title="1 May 2004"
         />
       </div>
@@ -177,14 +177,14 @@ const RoleItem = ({
   title: string;
 }) => {
   return (
-    <div className="flex w-full min-w-0 items-center gap-2.5 px-3 py-1.5">
+    <div className="flex w-full min-w-0 items-center gap-2 px-3 py-1">
       {/* Icon */}
-      <div className="flex shrink-0 items-center justify-center rounded-full bg-background p-1.5 text-muted-foreground ring-1 ring-primary/20">
+      <div className="flex shrink-0 items-center justify-center rounded-full bg-background p-1 text-muted-foreground ring-1 ring-primary/20">
         {icon}
       </div>
 
       {/* Text */}
-      <span className="min-w-0 break-words text-sm font-medium leading-normal text-muted-foreground md:text-base">
+      <span className="min-w-0 break-words text-sm font-medium leading-normal text-muted-foreground md:text-[0.9375rem]">
         {title}
       </span>
     </div>

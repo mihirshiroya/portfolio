@@ -39,6 +39,7 @@ export function shatter(event: MouseEvent<HTMLButtonElement>, pixels: Pixel[]) {
   const canvas = document.createElement("canvas");
   canvas.width = Math.ceil(rect.width);
   canvas.height = 48;
+  canvas.style.height = "100%";
   canvas.className = "absolute inset-0 pointer-events-none";
   const ctx = canvas.getContext("2d");
   if (!ctx) return;

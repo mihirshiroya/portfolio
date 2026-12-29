@@ -53,17 +53,17 @@ const Navbar = () => {
     // </nav>
     <Section>
       <div className=" flex w-full max-w-4xl flex-col bg-background mx-auto">
-        <div className="mx-auto flex w-full max-w-4xl h-12 px-2 py-4 items-center justify-between">
+        <div className="mx-auto flex w-full max-w-4xl h-11 px-2 py-2 items-center justify-between">
 
           {/* Left side (Logo + Desktop Nav) */}
           <div className="flex items-center min-w-0 mr-2">
             <Link to="/" className="cursor-pointer min-w-0 **:max-w-full">
-              <DottedText text="MIHIR SHIROYA" dotSize={2} dotGap={1} />
+              <DottedText text="MIHIR SHIROYA" dotSize={1.5} dotGap={1} />
             </Link>
           </div>
 
           {/* Right side (Actions) */}
-          <div className="flex items-center shrink-0 gap-1 sm:gap-3">
+          <div className="flex items-center shrink-0 gap-1 sm:gap-2">
             <div className="hidden sm:block">
               <DesktopNav items={MAIN_NAV} />
             </div>
