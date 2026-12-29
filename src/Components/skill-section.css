@@ -1,0 +1,33 @@
+.skill-counter {
+  --drum: linear-gradient(#aaa9a8, #fafafa 23%, #eee 61%, #c4c4c6 93%, #fff);
+  --rail: linear-gradient(#93400c, #ffad54 24%, #ff7616 55%, #d45004 85%, #87320a);
+  display: grid;
+  position: relative;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 23px;
+  border: 1px solid #858585;
+  border-radius: 4px;
+  background: var(--drum) center / 74% 100% no-repeat, var(--rail);
+  box-shadow: inset 0 0 0 1px #ffffff45, 0 1px 2px #0003;
+  color: #27272a;
+  font: 600 14px/1 ui-monospace, monospace;
+}
+
+.skill-counter::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 15px;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 2px #0002, 0 1px #ffffff30;
+}
+
+.dark .skill-counter {
+  --drum: linear-gradient(#161619, #48484f 24%, #303036 62%, #18181b 93%, #525258);
+  --rail: linear-gradient(#693412, #ffc477 24%, #ff963d 55%, #ce550c 85%, #713211);
+  color: #fafafa;
+  border-color: #626269;
+  box-shadow: inset 0 0 0 1px #ffffff15, 0 1px 3px #0009;
+}

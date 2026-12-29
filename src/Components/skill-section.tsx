@@ -1,3 +1,4 @@
+import "./skill-section.css";
 import { FaReact, FaNodeJs, FaJava, FaFigma } from "react-icons/fa";
 import {
   SiDotnet, SiExpress, SiFirebase, SiJavascript, SiJest, SiKotlin,
@@ -29,10 +30,10 @@ export default function SkillSection() {
   return (
     <dl aria-label="Skills" className="divide-y divide-divider">
       {groups.map(([category, skills], index) => (
-        <div key={category} className="grid sm:grid-cols-[10rem_1fr]">
+        <div key={category} className="grid sm:grid-cols-[11rem_1fr]">
           <dt className="flex items-center gap-2 px-4 pt-3 text-sm font-medium sm:border-r sm:border-dashed sm:border-divider sm:py-3">
-            <span aria-hidden="true" className="font-mono text-muted-foreground">
-              {String(index + 1).padStart(2, "0")}
+            <span aria-hidden="true" className="skill-counter">
+              {index + 1}
             </span>
             {category}
           </dt>
