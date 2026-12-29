@@ -100,7 +100,7 @@ const PersonalInfo = () => {
               <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
             </span>
 
-            <h1 className="playfair text-[clamp(1rem,9cqw,2rem)] font-semibold leading-none tracking-tight">
+            <h1 className="playfair text-[clamp(1rem,9cqw,2.375rem)] font-semibold leading-none tracking-tight">
               Mihir Shiroya
             </h1>
           </div>
@@ -119,7 +119,7 @@ const PersonalInfo = () => {
 
         {/* Professional Title */}
         <div className="flex items-center pr-2 py-1 pl-[22px] @xs:pl-[30px]">
-          <p className="profile-roles text-[clamp(0.875rem,6cqw,1.125rem)] font-medium leading-tight text-muted-foreground">
+          <p className="profile-roles text-[clamp(0.875rem,6cqw,1.375rem)] font-medium leading-tight text-muted-foreground">
             <span className="sr-only">Full-Stack Developer and Design Engineer</span>
             <span aria-hidden="true">Full-Stack Developer</span>
             <span aria-hidden="true">Design Engineer</span>
