@@ -73,7 +73,7 @@ export default function GitHubActivity() {
 
   return (
     <figure ref={figure} className="relative p-3 text-xs text-muted-foreground" aria-label="GitHub contribution calendar">
-      <div className="overflow-x-auto" dir="rtl" onScroll={() => select(undefined)}>
+      <div className="no-scrollbar overflow-x-auto" dir="rtl" onScroll={() => select(undefined)}>
         <svg direction="ltr" className="block w-full min-w-[848px]" viewBox={`0 0 ${columns * 16} 138`}
           onPointerLeave={e => { if (e.pointerType !== "touch") select(undefined); }}>
           {days.map((day, i) => {
@@ -82,7 +82,7 @@ export default function GitHubActivity() {
             return (
               <g key={day.date}>
                 {day.date.endsWith("-01") && x <= columns * 16 - 32 && (
-                  <text x={x} y="15" fill="currentColor" fontSize="14">{month.format(Date.parse(day.date))}</text>
+                  <text x={Math.min(x + 16, columns * 16 - 32)} y="15" fill="currentColor" fontSize="14">{month.format(Date.parse(day.date))}</text>
                 )}
                 <path d={piece(i, days.length)} transform={`translate(${x} ${y})`}
                   className="cursor-pointer fill-foreground stroke-background"
