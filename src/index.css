@@ -545,10 +545,6 @@
 }
 
 .pond {
-  background: radial-gradient(ellipse at 40% 15%, #9df6e4, transparent 57%),
-    radial-gradient(ellipse at 70% 80%, #3ebdbb, transparent 55%), #147e94;
-}
-.dark .pond {
   background: radial-gradient(ellipse at 40% 15%, #166676, transparent 57%),
     radial-gradient(ellipse at 70% 80%, #104660, transparent 55%), #05182e;
 }
