@@ -1,299 +1,335 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-  type MotionValue,
-} from "framer-motion";
+import { useEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import "./clockwork.css";
 
-const cities = [
-  ["New York", "America/New_York", 80, 105, 103, 91],
-  ["London", "Europe/London", 198, 201, 103, 399],
-  ["Dubai", "Asia/Dubai", 570, 201, 377, 399],
-  ["Tokyo", "Asia/Tokyo", 688, 105, 377, 91],
-  ["Surat", "Asia/Kolkata", 384, 151, 240, 245],
-] as const;
-const formats = cities.map(
-  ([, timeZone]) =>
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone,
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23",
-    }),
-);
-const brass = "url(#clock-brass)";
-const ticks = Array.from({ length: 60 }, (_, i) => i);
-const roman = "XII I II III IV V VI VII VIII IX X XI".split(" ");
+type Brush = CanvasRenderingContext2D;
+type Paint = string | CanvasGradient;
+const { PI, sin, cos } = Math;
+const tau = 2 * PI;
+const gold = [
+  "#704225",
+  "#ffe7ab",
+  "#bc803e",
+  "#663418",
+  "#f7c879",
+  "#fff4c9",
+  "#98602e",
+  "#482615",
+  "#db9d52",
+  "#fff3ca",
+  "#704225",
+];
+const steel = [
+  "#34373d",
+  "#eeeeea",
+  "#757981",
+  "#292931",
+  "#c3c6cc",
+  "#50535a",
+  "#fcfcf3",
+  "#34373d",
+];
 
-function Gear({
-  x,
-  y,
-  r,
-  seconds,
-  reverse = false,
-}: {
-  x: number;
-  y: number;
-  r: number;
-  seconds: MotionValue<number>;
-  reverse?: boolean;
-}) {
-  const rotate = useTransform(seconds, (t) => t * (reverse ? -12 : 12));
-  return (
-    <g transform={`translate(${x} ${y}) scale(${r / 40})`}>
-      <motion.g
-        style={{ rotate }}
-        fill={brass}
-        stroke="#603d21"
-        strokeWidth=".7"
-      >
-        {ticks.slice(0, 20).map((i) => (
-          <path
-            key={i}
-            transform={`rotate(${18 * i})`}
-            d="M-4 -34 L-3 -40 H3 L4 -34Z"
-          />
-        ))}
-        {ticks.slice(0, 6).map((i) => (
-          <path
-            key={i}
-            transform={`rotate(${60 * i})`}
-            d="M-5 0 L-2 -31 H2 L5 0Z"
-          />
-        ))}
-        <circle r="31" stroke={brass} fill="none" strokeWidth="8" />
-        <circle r="33" fill="none" />
-        <circle r="10" />
-        <circle r="5" fill="#33251c" />
-      </motion.g>
-    </g>
+function metal(c: Brush, palette = gold, angle = 0) {
+  const g = c.createConicGradient(angle, 0, 0);
+  palette.forEach((color, i) =>
+    g.addColorStop(i / (palette.length - 1), color),
   );
+  return g;
+}
+function disk(c: Brush, r: number, fill: Paint) {
+  c.beginPath();
+  c.arc(0, 0, r, 0, tau);
+  c.fillStyle = fill;
+  c.fill();
+}
+function ring(c: Brush, r: number, width: number, color: Paint) {
+  c.beginPath();
+  c.arc(0, 0, r, 0, tau);
+  c.strokeStyle = color;
+  c.lineWidth = width;
+  c.stroke();
+}
+function bearing(c: Brush, r: number, jewel = false) {
+  disk(c, r + 1, "#120b09");
+  disk(c, r, metal(c));
+  disk(c, r * 0.76, "#302017");
+  disk(c, r * 0.63, metal(c, steel));
+  if (jewel) {
+    const ruby = c.createRadialGradient(-2, -2, 0, 0, 0, r * 0.56);
+    ruby.addColorStop(0, "#ffcdcf");
+    ruby.addColorStop(0.25, "#ea1744");
+    ruby.addColorStop(1, "#4d0019");
+    disk(c, r * 0.54, ruby);
+  } else {
+    c.fillStyle = "#1d1a19";
+    c.fillRect(-r * 0.56, -0.9, r * 1.12, 1.8);
+  }
 }
 
-function Dial({
-  id,
-  small,
-  minute,
-  seconds,
-}: {
-  id: number;
-  small: boolean;
-  minute: number;
-  seconds: MotionValue<number>;
-}) {
-  const [city, , x, y, mx, my] = cities[id];
-  const main = id === 4;
-  const reduced = useReducedMotion();
-  const stamp = formats[id].format(minute * 60000);
-  const [hour, min] = stamp.split(":").map(Number);
-  const sweep = useTransform(seconds, (t) => t * 6);
-  return (
-    <g transform={`translate(${small ? mx : x} ${small ? my : y})`}>
-      <title>
-        {city} {stamp}
-      </title>
-      <g transform={`scale(${main ? 1 : small ? 0.61 : 0.51})`}>
-        <circle cy="5" r="121" fill="#0004" />
-        <circle r="120" fill={brass} stroke="#57351b" strokeWidth="2" />
-        <circle
-          r="116"
-          fill="none"
-          stroke="#452d1e"
-          strokeWidth="4"
-          strokeDasharray="1 2"
-        />
-        <circle
-          r="111"
-          fill="url(#clock-face)"
-          stroke="#553621"
-          strokeWidth="3"
-        />
-        <circle r="108" fill="none" stroke={brass} strokeWidth="3" />
-        <circle r="90" stroke="var(--detail)" strokeWidth=".7" fill="none" />
-        {ticks.map((i) => (
-          <path
-            key={i}
-            transform={`rotate(${i * 6})`}
-            d={i % 5 ? "M0 -103v6" : "M0 -103v11"}
-            stroke={i % 5 ? "var(--detail)" : "var(--ink)"}
-            strokeWidth={i % 5 ? 1.2 : 3.4}
-          />
-        ))}
-        {roman.map((n, i) =>
-          main || i % 3 === 0 ? (
-            <text
-              key={n}
-              fontSize={main ? 18 : 29}
-              x={Math.sin((i * Math.PI) / 6) * 75}
-              y={-Math.cos((i * Math.PI) / 6) * 75 + (main ? 6 : 10)}
-            >
-              {main ? n : i || 12}
-            </text>
-          ) : null,
-        )}
-        {main && (
-          <>
-            <circle
-              r="59"
-              stroke="var(--detail)"
-              strokeDasharray="1 3"
-              fill="none"
-            />
-            <text y="-32" fontSize="14" letterSpacing="3">
-              SURAT
-            </text>
-            <text y="-19" fontSize="9" letterSpacing="2" fill="var(--detail)">
-              IST
-            </text>
-            <rect
-              x="-26"
-              y="24"
-              width="52"
-              height="20"
-              rx="4"
-              fill="var(--edge)"
-              stroke="var(--detail)"
-            />
-            <text y="39" fontFamily="monospace" fontSize="15">
-              {stamp}
-            </text>
-          </>
-        )}
-        <g fill="var(--ink)" stroke="var(--detail)" strokeWidth="1">
-          <path
-            transform={`rotate(${hour * 30 + min / 2})`}
-            d="M0 13L-4 0L-3 -37L-6 -45L0 -64L6 -45L3 -37L4 0Z"
-          />
-          <path
-            transform={`rotate(${min * 6})`}
-            d="M0 14L-3 0L-2 -65L-4 -73L0 -94L4 -73L2 -65L3 0Z"
-          />
-        </g>
-        {main && (
-          <motion.g
-            visibility={reduced ? "hidden" : "visible"}
-            style={{ rotate: sweep }}
-            stroke="var(--second)"
-            strokeWidth="1.7"
-          >
-            <circle r="98" fill="none" stroke="none" />
-            <path d="M0 -98V23" />
-            <circle cy="27" r="4" fill="none" />
-          </motion.g>
-        )}
-        <circle r="7" fill={brass} stroke="#422a1d" />
-        <circle r="3" fill="#582a16" />
-      </g>
-      {!main && (
-        <text className="city" y={small ? (my < 200 ? -85 : 95) : 82}>
-          {city.toUpperCase()}
-        </text>
-      )}
-    </g>
-  );
+// Cut the wheel and spoke windows as a single shape. All gears share a 2.85-unit module.
+const moduleSize = 2.85,
+  driver = 24;
+function wheel(teeth: number, axis: number) {
+  const radius = (teeth * moduleSize) / 2;
+  const path = new Path2D();
+  const pitch = tau / teeth;
+  for (let i = 0; i < teeth; i++) {
+    for (const [offset, depth] of [
+      [-0.5, -1.25],
+      [-0.32, -1.25],
+      [-0.235, 0],
+      [-0.13, 1],
+      [0.13, 1],
+      [0.235, 0],
+      [0.32, -1.25],
+    ]) {
+      const a = (i + offset) * pitch,
+        r = radius + depth * moduleSize;
+      path.lineTo(r * cos(a), r * sin(a));
+    }
+  }
+  path.closePath();
+  const spokes = teeth >= 36 ? 6 : 5;
+  for (let i = 0; i < spokes; i++) {
+    const a = (tau * i) / spokes,
+      b = a + tau / spokes;
+    const r = radius - 9;
+    path.moveTo(13 * cos(a + 0.23), 13 * sin(a + 0.23));
+    path.arc(0, 0, r, a + 0.09, b - 0.09);
+    path.arc(0, 0, 13, b - 0.23, a + 0.23, true);
+    path.closePath();
+  }
+  const center = teeth === driver;
+  const distance = center ? 0 : radius + (driver * moduleSize) / 2;
+  // At the contact point the two tooth phases must sum to a half pitch.
+  const phase = center ? 0 : axis + PI + (driver * axis + PI) / teeth;
+  return {
+    path,
+    radius,
+    phase,
+    x: distance * cos(axis),
+    y: distance * sin(axis),
+    ratio: center ? 1 : -driver / teeth,
+  };
+}
+const train = [
+  wheel(driver, 0),
+  wheel(40, PI),
+  wheel(32, 0),
+  wheel(36, PI / 2),
+  wheel(28, -PI / 2),
+];
+
+function casework(c: Brush, dark: boolean) {
+  c.clearRect(-265, -265, 530, 530);
+  const brass = metal(c),
+    silver = metal(c, steel);
+  const ink = dark ? "#ffe4b2" : "#302419";
+  c.save();
+  c.translate(0, 7);
+  c.shadowColor = "#10080095";
+  c.shadowBlur = 28;
+  c.shadowOffsetY = 12;
+  disk(c, 235, "#392112");
+  c.restore();
+  disk(c, 238, brass);
+  ring(c, 235, 1, "#ffedbb");
+  ring(c, 231, 3, "#432718");
+  for (let i = 0; i < 360; i++) {
+    c.rotate(tau / 360);
+    c.fillStyle = "#1e10099e";
+    c.fillRect(-0.7, 221, 1.4, 8);
+    c.fillStyle = "#fff3d588";
+    c.fillRect(0.1, 221, 0.6, 8);
+  }
+  ring(c, 219, 4, "#301b11");
+  ring(c, 217, 4, silver);
+  ring(c, 214, 3, brass);
+  const enamel = c.createRadialGradient(-45, -65, 20, 0, 0, 214);
+  enamel.addColorStop(0, dark ? "#364552" : "#fffefa");
+  enamel.addColorStop(0.89, dark ? "#17212c" : "#f7ecd6");
+  enamel.addColorStop(1, dark ? "#080c11" : "#b69a73");
+  disk(c, 212, enamel);
+  ring(c, 207, 0.7, ink);
+  ring(c, 193, 0.65, ink);
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.font = "bold 22px Georgia, serif";
+  const numbers = "XII I II III IV V VI VII VIII IX X XI".split(" ");
+  for (let i = 0; i < 60; i++) {
+    c.save();
+    c.rotate((i * tau) / 60);
+    c.fillStyle = ink;
+    if (i % 5 === 0) {
+      c.fillRect(-1.8, -206, 3.6, 12);
+      c.translate(0, -178);
+      if (i > 15 && i < 45) c.rotate(PI);
+      c.fillText(numbers[i / 5], 0, 1);
+    } else c.fillRect(-0.7, -205, 1.4, 7);
+    c.restore();
+  }
+  disk(c, 163, brass);
+  ring(c, 160, 2, "#382010");
+  disk(c, 157, "#0e0d10");
+  for (let i = 0; i < 78; i++) ring(c, 2 * i, 0.6, "#ffffff1e");
+  for (let i = 0; i < 12; i++) {
+    c.save();
+    c.rotate(((i + 0.5) * tau) / 12);
+    c.translate(0, -151);
+    bearing(c, 4);
+    c.restore();
+  }
+  // Open bridges over the engraved backplate, behind the wheels.
+  for (const sign of [-1, 1]) {
+    c.save();
+    c.scale(sign, 1);
+    const bridge = new Path2D("M0 -146 L0 -78 Q85 -94 96 0 Q96 62 0 90 L0 150");
+    for (const [width, color] of [
+      [22, "#000"],
+      [18, silver],
+      [13, "#37373b"],
+      [11, silver],
+      [1, "#141418"],
+    ] as const) {
+      c.lineWidth = width;
+      c.strokeStyle = color;
+      c.stroke(bridge);
+    }
+    for (const [x, y] of [
+      [65, -61],
+      [76, 48],
+      [0, -136],
+    ]) {
+      c.save();
+      c.translate(x, y);
+      bearing(c, 6);
+      c.restore();
+    }
+    c.restore();
+  }
+}
+
+function movement(c: Brush, time: number, reduced: boolean) {
+  c.clearRect(-265, -265, 530, 530);
+  const seconds = time / 1000 + 19800;
+  const rotation = reduced ? 0 : ((seconds % 25200) * tau) / 60;
+  for (const g of train) {
+    c.save();
+    c.translate(g.x, g.y);
+    const finish = metal(c, g.ratio === 1 ? steel : gold, 0.35);
+    const angle = g.phase + rotation * g.ratio;
+    const shape = new Path2D();
+    shape.addPath(g.path, new DOMMatrix().rotate((angle * 180) / PI));
+    c.save();
+    c.translate(0, 3);
+    c.fillStyle = "#492610";
+    c.fill(shape, "evenodd");
+    c.restore();
+    c.fillStyle = finish;
+    c.fill(shape, "evenodd");
+    c.strokeStyle = "#fff0b997";
+    c.lineWidth = 0.68;
+    c.stroke(shape);
+    ring(c, g.radius - 6.5, 0.8, "#4c2517");
+    ring(c, g.radius - 5.5, 0.55, "#fff2b0");
+    bearing(c, 10, true);
+    c.restore();
+  }
+  const brass = metal(c);
+  for (const [period, length, width] of [
+    [43200, 131, 7],
+    [3600, 191, 5],
+  ]) {
+    c.save();
+    c.rotate(((seconds % period) * tau) / period);
+    const hand = new Path2D(
+      `M0 23 L${-width} 3 L-3 ${-length + 38} L${-width - 1} ${-length + 28} L0 ${-length} L${width + 1} ${-length + 28} L3 ${-length + 38} L${width} 3Z`,
+    );
+    c.shadowColor = "#000";
+    c.shadowBlur = 6;
+    c.shadowOffsetY = 4;
+    c.fillStyle = "#112836";
+    c.fill(hand);
+    c.shadowColor = "transparent";
+    c.strokeStyle = "#ffda89";
+    c.lineWidth = 2;
+    c.stroke(hand);
+    c.fillStyle = "#eaffee";
+    c.fillRect(-1.25, -length + 37, 2.5, length - 55);
+    c.restore();
+  }
+  if (!reduced) {
+    c.save();
+    c.rotate(rotation);
+    c.fillStyle = "#ff5439";
+    c.fillRect(-1, -205, 2, 241);
+    c.translate(0, 42);
+    ring(c, 6, 2.4, "#ff5439");
+    c.restore();
+  }
+  disk(c, 12, brass);
+  bearing(c, 9, true);
 }
 
 export default function Clockwork() {
-  const ref = useRef<HTMLDivElement>(null);
-  const visible = useInView(ref);
+  const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const [small, setSmall] = useState(false);
-  const [minute, setMinute] = useState(() => Math.floor(Date.now() / 60000));
-  const seconds = useMotionValue((Date.now() / 1000) % 60);
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) =>
-      setSmall(entry.contentRect.width < 580),
+    const el = root.current!;
+    const [base, front] = Array.from(
+      el.querySelectorAll("canvas"),
+      (canvas) => {
+        const c = canvas.getContext("2d")!;
+        c.setTransform(2, 0, 0, 2, 530, 530);
+        return c;
+      },
     );
-    observer.observe(ref.current!);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!visible) return;
-    function sync() {
+    const theme = () =>
+      casework(base, document.documentElement.classList.contains("dark"));
+    theme();
+    const observer = new MutationObserver(theme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    const format = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    let minute = -1;
+    function draw() {
       const now = Date.now();
-      setMinute(Math.floor(now / 60000));
-      if (!reduced) seconds.set((now / 1000) % 60);
+      if (reduced && minute === Math.floor(now / 60000)) return;
+      if (Math.floor(now / 60000) !== minute) {
+        minute = Math.floor(now / 60000);
+        el.setAttribute(
+          "aria-label",
+          `Mechanical clock, Surat, ${format.format(now)} IST`,
+        );
+      }
+      movement(front, now, !!reduced);
     }
-    sync();
-    const timer = setInterval(sync, reduced ? 1000 : 40);
-    return () => clearInterval(timer);
-  }, [visible, seconds, reduced]);
+    let timer: number | undefined;
+    const view = new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (entry.isIntersecting) {
+        draw();
+        timer = window.setInterval(draw, reduced ? 1000 : 40);
+      }
+    });
+    view.observe(el);
+    return () => {
+      clearInterval(timer);
+      view.disconnect();
+      observer.disconnect();
+    };
+  }, [reduced]);
   return (
-    <div className="clockwork" ref={ref}>
-      <svg
-        viewBox={small ? "0 -26 480 546" : "0 0 768 308"}
-        role="img"
-        aria-label={cities
-          .map(([name], i) => name + " " + formats[i].format(minute * 60000))
-          .join(", ")}
-      >
-        <defs>
-          <linearGradient id="clock-brass" x2=".65" y2="1">
-            {[
-              "#72431e",
-              "#ffdf94",
-              "#af662e",
-              "#ffe4a0",
-              "#885025",
-              "#e8aa5b",
-              "#6c3718",
-            ].map((color, i) => (
-              <stop key={color} offset={i / 6} stopColor={color} />
-            ))}
-          </linearGradient>
-          <radialGradient id="clock-face" cx=".45" cy=".43" r=".58">
-            <stop stopColor="var(--dial)" />
-            <stop offset=".77" stopColor="var(--dial)" />
-            <stop offset="1" stopColor="var(--edge)" />
-          </radialGradient>
-        </defs>
-        {[false, true].map((flip) => (
-          <g
-            key={String(flip)}
-            transform={
-              flip ? `translate(${small ? 480 : 768} 0) scale(-1 1)` : undefined
-            }
-          >
-            {[14, 9, 2].map((width, i) => (
-              <path
-                key={width}
-                d={small ? "M103 91V399L240 245Z" : "M80 105L198 201L384 151Z"}
-                stroke={["#56351f", brass, "#704022"][i]}
-                strokeLinejoin="round"
-                strokeWidth={width}
-                fill="none"
-              />
-            ))}
-            <Gear
-              x={small ? 100 : 192}
-              y={small ? 245 : 87}
-              r={small ? 43 : 39}
-              seconds={seconds}
-            />
-            <Gear
-              x={small ? 44 : 133}
-              y={small ? 211 : 134}
-              r={small ? 26 : 40}
-              seconds={seconds}
-              reverse
-            />
-            <Gear
-              x={small ? 44 : 245}
-              y={small ? 279 : 123}
-              r={small ? 26 : 29}
-              seconds={seconds}
-              reverse
-            />
-          </g>
-        ))}
-        {cities.map(([name], id) => (
-          <Dial key={name} {...{ id, small, minute, seconds }} />
-        ))}
-      </svg>
+    <div className="clockwork" role="img" ref={root}>
+      <canvas width="1060" height="1060" />
+      <canvas width="1060" height="1060" />
     </div>
   );
 }
