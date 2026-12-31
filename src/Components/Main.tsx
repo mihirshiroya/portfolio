@@ -1,3 +1,4 @@
+import Clockwork from "./clockwork";
 import KeywordBands from "./keyword-bands";
 import GitHubActivity from "./github-activity";
 import { PixelDivider } from "./Ui/pixel-divider";
@@ -60,6 +61,7 @@ const MainLayout: React.FC<MainLayoutProps> = () => {
       </Section>
       <Section>
         <PixelDivider />
+        <Clockwork />
         <KeywordBands />
         <Footer />
       </Section>

@@ -1,0 +1,31 @@
+.clockwork {
+  --dial: #fff9e8;
+  --edge: #d8c3a3;
+  --ink: #281e19;
+  --detail: #805025;
+  --second: #bd311c;
+  --halo: #d5a15d36;
+  background: radial-gradient(ellipse closest-side, var(--halo), transparent);
+}
+.dark .clockwork {
+  --dial: #243441;
+  --edge: #090e15;
+  --ink: #fff3d7;
+  --detail: #ebbf80;
+  --second: #ff7954;
+  --halo: #e5953726;
+}
+.clockwork svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: var(--ink);
+  font-family: Georgia, serif;
+  text-anchor: middle;
+}
+.clockwork .city {
+  font:
+    bold 13px ui-monospace,
+    monospace;
+  letter-spacing: 1.6px;
+}
