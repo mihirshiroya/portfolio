@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import "./clockwork.css";
 
@@ -126,24 +127,55 @@ function casework(c: Brush, dark: boolean) {
   const brass = metal(c),
     silver = metal(c, steel);
   const ink = dark ? "#ffe4b2" : "#302419";
-  c.save();
-  c.translate(0, 7);
-  c.shadowColor = "#10080095";
-  c.shadowBlur = 28;
-  c.shadowOffsetY = 12;
-  disk(c, 235, "#392112");
-  c.restore();
-  disk(c, 238, brass);
-  ring(c, 235, 1, "#ffedbb");
-  ring(c, 231, 3, "#432718");
-  for (let i = 0; i < 360; i++) {
-    c.rotate(tau / 360);
-    c.fillStyle = "#1e10099e";
-    c.fillRect(-0.7, 221, 1.4, 8);
-    c.fillStyle = "#fff3d588";
-    c.fillRect(0.1, 221, 0.6, 8);
+  function octagon(size: number, fill: Paint) {
+    const corner = size * Math.tan(PI / 8);
+    c.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = PI / 8 + (i * PI) / 4;
+      const radius = Math.hypot(size, corner);
+      c.lineTo(radius * cos(a), radius * sin(a));
+    }
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill();
   }
-  ring(c, 219, 4, "#301b11");
+  c.save();
+  c.translate(0, 6);
+  c.shadowColor = "#08090d99";
+  c.shadowBlur = 22;
+  c.shadowOffsetY = 8;
+  octagon(242, "#17191e");
+  c.restore();
+  octagon(243, silver);
+  octagon(241, "#26272b");
+  octagon(239, metal(c, steel, 0.75));
+  const titanium = c.createLinearGradient(-160, -240, 160, 240);
+  const colors = dark
+    ? ["#85858b", "#383c44", "#5d6066", "#282a31", "#696970"]
+    : ["#f2f2f3", "#90949b", "#d3d5d9", "#74767d", "#b8babf"];
+  colors.forEach((color, i) => titanium.addColorStop(i / 4, color));
+  octagon(233, titanium);
+  c.save();
+  c.clip();
+  for (let y = -233; y < 233; y += 0.85) {
+    c.fillStyle = y % 2 < 0.5 ? "#ffffff0d" : "#00000012";
+    c.fillRect(-233, y, 466, 0.36);
+  }
+  c.restore();
+  for (let i = 0; i < 8; i++) {
+    c.save();
+    c.rotate(PI / 8 + (i * PI) / 4);
+    c.translate(0, -236);
+    disk(c, 12, silver);
+    disk(c, 11, "#111216");
+    disk(c, 8.8, metal(c, steel, 0.3));
+    c.rotate(i * 0.7);
+    c.fillStyle = "#16171a";
+    c.fillRect(-8, -1.5, 16, 3);
+    c.restore();
+  }
+  disk(c, 223, "#121318");
+  ring(c, 222, 1, "#aaaab2");
   ring(c, 217, 4, silver);
   ring(c, 214, 3, brass);
   const enamel = c.createRadialGradient(-45, -65, 20, 0, 0, 214);
@@ -218,7 +250,7 @@ function movement(c: Brush, time: number, reduced: boolean) {
     c.save();
     c.translate(g.x, g.y);
     const finish = metal(c, g.ratio === 1 ? steel : gold, 0.35);
-    const angle = g.phase + rotation * g.ratio;
+    const angle = g.phase + rotation * 2 * g.ratio;
     const shape = new Path2D();
     shape.addPath(g.path, new DOMMatrix().rotate((angle * 180) / PI));
     c.save();
@@ -272,8 +304,57 @@ function movement(c: Brush, time: number, reduced: boolean) {
   bearing(c, 9, true);
 }
 
+// A short impact followed by two damped metal resonances.
+function tick(ctx: AudioContext, alternate: boolean) {
+  const buffer = ctx.createBuffer(
+    1,
+    Math.ceil(ctx.sampleRate * 0.065),
+    ctx.sampleRate,
+  );
+  const samples = buffer.getChannelData(0);
+  const pitch = alternate ? 1740 : 1390;
+  for (let i = 0; i < samples.length; i++) {
+    const t = i / ctx.sampleRate;
+    samples[i] =
+      0.16 * (Math.random() - 0.5) * Math.exp(-650 * t) +
+      0.045 *
+        (sin(tau * pitch * t) + 0.5 * sin(tau * pitch * 2.36 * t)) *
+        Math.exp(-105 * t);
+  }
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.connect(ctx.destination);
+  source.start();
+}
+
 export default function Clockwork() {
   const root = useRef<HTMLDivElement>(null);
+  const [audio, setAudio] = useState<AudioContext | null>(null);
+  useEffect(() => {
+    if (!audio) return;
+    let timer: number | undefined;
+    function schedule() {
+      timer = window.setTimeout(
+        () => {
+          const now = Date.now();
+          if (!document.hidden && audio?.state === "running")
+            tick(audio, Math.floor(now / 1000) % 2 === 1);
+          schedule();
+        },
+        1000 - (Date.now() % 1000),
+      );
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      clearTimeout(timer);
+      if (entry.isIntersecting) schedule();
+    });
+    observer.observe(root.current!);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+      void audio.close();
+    };
+  }, [audio]);
   const reduced = useReducedMotion();
   useEffect(() => {
     const el = root.current!;
@@ -327,9 +408,28 @@ export default function Clockwork() {
     };
   }, [reduced]);
   return (
-    <div className="clockwork" role="img" ref={root}>
-      <canvas width="1060" height="1060" />
-      <canvas width="1060" height="1060" />
+    <div className="clockwork">
+      <div role="img" ref={root} className="absolute inset-0">
+        <canvas width="1060" height="1060" />
+        <canvas width="1060" height="1060" />
+      </div>
+      <button
+        type="button"
+        aria-label="Mechanical ticking"
+        aria-pressed={!!audio}
+        onClick={() => {
+          if (audio) {
+            setAudio(null);
+            return;
+          }
+          const context = new AudioContext();
+          void context.resume();
+          setAudio(context);
+        }}
+        className="absolute right-1 bottom-1 grid size-10 place-items-center rounded-full border border-divider bg-background text-foreground hover:bg-muted"
+      >
+        {audio ? <Volume2 size={18} /> : <VolumeX size={18} />}
+      </button>
     </div>
   );
 }
